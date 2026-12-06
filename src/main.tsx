@@ -9,6 +9,7 @@ import { Toaster } from 'sonner'
 import { queryClient } from './lib/query-client'
 import App from './App'
 import { ErrorBoundary, ErrorFallback } from './components/shared/ErrorBoundary'
+import '@fontsource-variable/plus-jakarta-sans'
 import './index.css'
 
 try {

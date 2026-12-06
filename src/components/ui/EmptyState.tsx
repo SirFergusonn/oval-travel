@@ -11,15 +11,15 @@ export function EmptyState({
   action?: ReactNode
 }) {
   return (
-    <div className="ot-card flex flex-col items-center text-center gap-3 py-12">
+    <div className="ot-card flex flex-col items-center text-center gap-2 py-6 sm:py-8">
       <div
-        className="p-4 rounded-full"
+        className="p-3 rounded-xl"
         style={{
           background: 'var(--accent-soft)',
           color: 'var(--accent)',
         }}
       >
-        <Inbox size={26} />
+        <Inbox size={22} />
       </div>
       <h3>{title}</h3>
       <p className="ot-muted max-w-sm">{description}</p>

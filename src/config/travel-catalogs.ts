@@ -1,4 +1,6 @@
-export const CIUDADES = [
+import internationalAirports from './iata-airports.generated.json'
+
+const CIUDADES_BASE = [
   'Bogotá', 'Medellín', 'Cali', 'Barranquilla',
   'Cartagena', 'Cúcuta', 'Bucaramanga', 'Pereira',
   'Santa Marta', 'Manizales', 'Armenia', 'Ibagué',
@@ -39,7 +41,239 @@ export const AEROPUERTOS = [
   { code: 'MAD', city: 'Madrid' },
   { code: 'SCL', city: 'Santiago de Chile' },
   { code: 'EZE', city: 'Buenos Aires' },
+
+  { code: 'AUC', city: 'Arauca' },
+  { code: 'EYP', city: 'Yopal' },
+  { code: 'FLA', city: 'Florencia' },
+  { code: 'LET', city: 'Leticia' },
+  { code: 'UIB', city: 'Quibdó' },
+  { code: 'APO', city: 'Apartadó' },
+  { code: 'TCO', city: 'Tumaco' },
+  { code: 'GPI', city: 'Guapi' },
+  { code: 'PVA', city: 'Providencia' },
+  { code: 'SJE', city: 'San José del Guaviare' },
+  { code: 'MVP', city: 'Mitú' },
+  { code: 'PCR', city: 'Puerto Carreño' },
+  { code: 'PUU', city: 'Puerto Asís' },
+  { code: 'GYE', city: 'Guayaquil' },
+  { code: 'CUZ', city: 'Cusco' },
+  { code: 'AQP', city: 'Arequipa' },
+  { code: 'LPB', city: 'La Paz' },
+  { code: 'VVI', city: 'Santa Cruz de la Sierra' },
+  { code: 'ASU', city: 'Asunción' },
+  { code: 'MVD', city: 'Montevideo' },
+  { code: 'AEP', city: 'Buenos Aires' },
+  { code: 'GRU', city: 'São Paulo' },
+  { code: 'CGH', city: 'São Paulo' },
+  { code: 'GIG', city: 'Río de Janeiro' },
+  { code: 'SDU', city: 'Río de Janeiro' },
+  { code: 'BSB', city: 'Brasilia' },
+  { code: 'CNF', city: 'Belo Horizonte' },
+  { code: 'REC', city: 'Recife' },
+  { code: 'CCS', city: 'Caracas' },
+  { code: 'MAR', city: 'Maracaibo' },
+  { code: 'SJO', city: 'San José de Costa Rica' },
+  { code: 'GUA', city: 'Ciudad de Guatemala' },
+  { code: 'SAL', city: 'San Salvador' },
+  { code: 'MGA', city: 'Managua' },
+  { code: 'SDQ', city: 'Santo Domingo' },
+  { code: 'PUJ', city: 'Punta Cana' },
+  { code: 'SJU', city: 'San Juan' },
+  { code: 'HAV', city: 'La Habana' },
+  { code: 'CUN', city: 'Cancún' },
+  { code: 'GDL', city: 'Guadalajara' },
+  { code: 'MTY', city: 'Monterrey' },
+  { code: 'TIJ', city: 'Tijuana' },
+  { code: 'NLU', city: 'Ciudad de México' },
+  { code: 'JFK', city: 'Nueva York' },
+  { code: 'LGA', city: 'Nueva York' },
+  { code: 'FLL', city: 'Fort Lauderdale' },
+  { code: 'MCO', city: 'Orlando' },
+  { code: 'ATL', city: 'Atlanta' },
+  { code: 'ORD', city: 'Chicago' },
+  { code: 'MDW', city: 'Chicago' },
+  { code: 'LAX', city: 'Los Ángeles' },
+  { code: 'SFO', city: 'San Francisco' },
+  { code: 'BOS', city: 'Boston' },
+  { code: 'IAH', city: 'Houston' },
+  { code: 'HOU', city: 'Houston' },
+  { code: 'DFW', city: 'Dallas' },
+  { code: 'DAL', city: 'Dallas' },
+  { code: 'SEA', city: 'Seattle' },
+  { code: 'DEN', city: 'Denver' },
+  { code: 'LAS', city: 'Las Vegas' },
+  { code: 'YYZ', city: 'Toronto' },
+  { code: 'YUL', city: 'Montreal' },
+  { code: 'YVR', city: 'Vancouver' },
+  { code: 'BCN', city: 'Barcelona' },
+  { code: 'VLC', city: 'Valencia' },
+  { code: 'AGP', city: 'Málaga' },
+  { code: 'SVQ', city: 'Sevilla' },
+  { code: 'LIS', city: 'Lisboa' },
+  { code: 'OPO', city: 'Oporto' },
+  { code: 'LHR', city: 'Londres' },
+  { code: 'LGW', city: 'Londres' },
+  { code: 'CDG', city: 'París' },
+  { code: 'ORY', city: 'París' },
+  { code: 'AMS', city: 'Ámsterdam' },
+  { code: 'FRA', city: 'Fráncfort' },
+  { code: 'MUC', city: 'Múnich' },
+  { code: 'BER', city: 'Berlín' },
+  { code: 'FCO', city: 'Roma' },
+  { code: 'MXP', city: 'Milán' },
+  { code: 'ZRH', city: 'Zúrich' },
+  { code: 'GVA', city: 'Ginebra' },
+  { code: 'BRU', city: 'Bruselas' },
+  { code: 'VIE', city: 'Viena' },
+  { code: 'IST', city: 'Estambul' },
+  { code: 'DXB', city: 'Dubái' },
+  { code: 'DOH', city: 'Doha' },
+  { code: 'SIN', city: 'Singapur' },
+  { code: 'HKG', city: 'Hong Kong' },
+  { code: 'HND', city: 'Tokio' },
+  { code: 'NRT', city: 'Tokio' },
+  { code: 'ICN', city: 'Seúl' },
+  { code: 'PEK', city: 'Pekín' },
+  { code: 'PKX', city: 'Pekín' },
+  { code: 'PVG', city: 'Shanghái' },
+  { code: 'SHA', city: 'Shanghái' },
+  { code: 'BKK', city: 'Bangkok' },
+  { code: 'DEL', city: 'Nueva Delhi' },
+  { code: 'BOM', city: 'Bombay' },
+  { code: 'SYD', city: 'Sídney' },
+  { code: 'MEL', city: 'Melbourne' },
+  { code: 'AKL', city: 'Auckland' },
+  { code: 'JNB', city: 'Johannesburgo' },
+  { code: 'CPT', city: 'Ciudad del Cabo' },
+  { code: 'CAI', city: 'El Cairo' },
 ]
+
+
+export const CIUDADES = Array.from(new Set([
+  ...CIUDADES_BASE,
+  ...AEROPUERTOS.map(a => a.city),
+]))
+
+function normalizeCity(value: string): string {
+  return value.normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toLowerCase()
+}
+
+const internationalCityIndex = new Map<string, Set<string>>()
+
+for (const airport of internationalAirports) {
+  const key = normalizeCity(airport.city)
+  const codes = internationalCityIndex.get(key) ?? new Set<string>()
+  codes.add(airport.code)
+  internationalCityIndex.set(key, codes)
+}
+
+export const IATA_AIRPORT_COUNT = internationalAirports.length
+
+export function cityIata(city: string): string {
+  const key = normalizeCity(city)
+
+  const references: Record<string, string> = {
+    // Colombia
+    'medellin': 'MDE',
+    'medellin / rionegro': 'MDE',
+    'rionegro': 'MDE',
+    'sincelejo': 'CZU',
+
+    // Latinoamérica
+    'panama': 'PTY',
+    'ciudad de panama': 'PTY',
+    'panama city': 'PTY',
+    'tocumen': 'PTY',
+    'ciudad de mexico': 'MEX',
+    'mexico city': 'MEX',
+    'buenos aires': 'BUE',
+    'sao paulo': 'SAO',
+    'rio de janeiro': 'RIO',
+    'santa cruz de la sierra': 'VVI',
+    'santiago de chile': 'SCL',
+    'san jose de costa rica': 'SJO',
+
+    // Norteamérica
+    'miami': 'MIA',
+    'nueva york': 'NYC',
+    'new york': 'NYC',
+    'chicago': 'CHI',
+    'houston': 'HOU',
+    'dallas': 'DFW',
+    'orlando': 'ORL',
+    'seattle': 'SEA',
+    'atlanta': 'ATL',
+    'toronto': 'YTO',
+    'montreal': 'YMQ',
+
+    // Europa
+    'londres': 'LON',
+    'london': 'LON',
+    'paris': 'PAR',
+    'roma': 'ROM',
+    'rome': 'ROM',
+    'milan': 'MIL',
+    'milano': 'MIL',
+    'helsinki': 'HEL',
+    'helsinki (vantaa)': 'HEL',
+    'reykjavik': 'REK',
+    'reikiavik': 'REK',
+    'estocolmo': 'STO',
+    'stockholm': 'STO',
+    'moscu': 'MOW',
+    'moscow': 'MOW',
+    'tenerife': 'TCI',
+
+    // Asia
+    'tokio': 'TYO',
+    'tokyo': 'TYO',
+    'pekin': 'BJS',
+    'beijing': 'BJS',
+    'shanghai': 'SHA',
+    'seul': 'SEL',
+    'seoul': 'SEL',
+    'osaka': 'OSA',
+    'sapporo': 'SPK',
+    'yakarta': 'JKT',
+    'jakarta': 'JKT',
+    'bangkok': 'BKK',
+
+    // África y Oceanía
+    'johannesburgo': 'JNB',
+    'johannesburg': 'JNB',
+    'nairobi': 'NBO',
+    'melbourne': 'MEL',
+  }
+
+  if (Object.hasOwn(references, key)) {
+    return references[key]
+  }
+
+  const matches = AEROPUERTOS.filter(
+    a => normalizeCity(a.city) === key
+  )
+
+  const international = internationalCityIndex.get(key)
+
+  if (matches.length > 1) return ''
+
+  if (matches.length === 1) {
+    const code = matches[0].code
+
+    if (international && [...international].some(c => c !== code)) {
+      return ''
+    }
+
+    return code
+  }
+
+  return international?.size === 1
+    ? [...international][0]
+    : ''
+}
 
 export const AEROLINEAS = [
   'Avianca', 'LATAM', 'JetSMART', 'Wingo',

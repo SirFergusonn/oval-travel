@@ -14,10 +14,12 @@ export function Pagination({
 }) {
   const pages = Math.max(1, Math.ceil(total / pageSize))
 
+  if (pages === 1 && page === 0) return null
+
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <span className="ot-muted text-xs">
-        {total} registros · Página {page + 1} de {pages}
+        {total} {total === 1 ? 'registro' : 'registros'} · Página {page + 1} de {pages}
       </span>
       <div className="flex gap-2">
         <Button

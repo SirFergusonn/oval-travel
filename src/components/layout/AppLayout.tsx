@@ -70,7 +70,7 @@ export function AppLayout({
 
   return (
     <div className="min-h-dvh">
-      <header className="sticky top-0 z-40 h-[56px] bg-[#113468] text-white flex items-center gap-3 px-3 sm:px-5">
+      <header className="sticky top-0 z-40 h-[56px] bg-[#113468] text-white flex items-center gap-1 px-2 sm:gap-3 sm:px-5">
         <button className="md:hidden min-w-11 min-h-11 flex items-center justify-center rounded-xl" type="button"
           aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
           aria-expanded={menuOpen}

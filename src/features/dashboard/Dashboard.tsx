@@ -12,6 +12,7 @@ import { canManage } from '../../config/navigation'
 import { StatusBadge } from '../../components/ui/StatusBadge'
 import { QueryError } from '../../components/ui/QueryError'
 import { record } from '../viajes/trip-detail'
+import { TripItineraryCard } from '../viajes/TripItineraryCard'
 import type { CorporateUser } from '../auth/auth.types'
 import type { Viaje } from '../../services/travel.service'
 import type { LucideIcon } from 'lucide-react'
@@ -52,14 +53,14 @@ function Metric({
   return (
     <Link
       to={to}
-      className="ot-card block hover:border-[var(--accent)] transition-colors"
+      className="ot-dashboard-metric"
     >
       <div className="flex items-center justify-between gap-2">
         <span className="ot-muted text-xs">{label}</span>
         <Icon size={18} style={{ color: 'var(--accent)' }} />
       </div>
 
-      <div className="text-3xl font-semibold mt-3 tabular-nums">
+      <div className="text-2xl font-semibold mt-1 tabular-nums">
         {typeof value === 'number' ? value : '—'}
       </div>
     </Link>
@@ -199,16 +200,16 @@ export function Dashboard({
         <div>
           <div className="ot-kicker">Oval Travel</div>
           <h1 className="mt-2">
-            Hola, {user.nombre.split(' ')[0]}
+            Bienvenido a Oval Travel
           </h1>
           <p className="ot-muted mt-1">
-            Gestiona tus viajes corporativos desde un solo lugar.
+            Tu próximo destino comienza aquí.
           </p>
         </div>
 
         <Link
           to="/solicitudes/nueva"
-          className="ot-btn primary"
+          className="ot-btn primary w-full sm:w-auto"
         >
           <Plus size={18} />
           Nueva solicitud
@@ -227,7 +228,7 @@ export function Dashboard({
           {admin.isError ? (
             <QueryError retry={() => void admin.refetch()} />
           ) : (
-            <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
+            <div className="ot-card grid grid-cols-2 xl:grid-cols-4 gap-2">
               <Metric label="Pendientes"
                 value={a.pendientes}
                 icon={ClipboardList} to="/gestion" />
@@ -245,102 +246,8 @@ export function Dashboard({
         </section>
       )}
 
-      <section className="space-y-3">
-        <h2>Resumen personal</h2>
-
-        {personal.isError ? (
-          <QueryError retry={() => void personal.refetch()} />
-        ) : (
-          <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
-            <Metric label="Próximos viajes"
-              value={p.viajes_proximos}
-              icon={Plane} to="/viajes" />
-            <Metric label="Pendientes"
-              value={p.pendientes}
-              icon={Clock} to="/viajes" />
-            <Metric label="En gestión"
-              value={p.en_gestion}
-              icon={Briefcase} to="/viajes" />
-            <Metric label="Borradores"
-              value={p.borradores}
-              icon={FileText} to="/viajes" />
-          </div>
-        )}
-      </section>
-
-      <div className="grid lg:grid-cols-[1.2fr_1fr] gap-5">
-        <section className="ot-card space-y-3">
-          <div className="flex items-center gap-2">
-            <CalendarDays size={20} />
-            <h2>Próximos viajes</h2>
-          </div>
-
-          {confirmed.isPending && (
-            <p className="ot-muted">Cargando viajes...</p>
-          )}
-
-          {confirmed.isError && (
-            <QueryError retry={() => void confirmed.refetch()} />
-          )}
-
-          {confirmed.isSuccess && upcoming.length === 0 && (
-            <div className="py-8 text-center">
-              <Plane size={32} className="mx-auto ot-muted mb-3" />
-              <p>No hay próximos viajes confirmados.</p>
-              <p className="ot-muted text-xs mt-2">
-                Tus itinerarios confirmados aparecerán aquí.
-              </p>
-            </div>
-          )}
-
-          {upcoming.map(trip => (
-            <TripRow key={trip.solicitud_id} trip={trip} />
-          ))}
-
-          <Link to="/viajes" className="ot-link text-sm">
-            Ver todos mis viajes
-          </Link>
-        </section>
-
-        <section className="ot-card space-y-3">
-          <div className="flex items-center gap-2">
-            <FileText size={20} />
-            <h2>Continuar borradores</h2>
-          </div>
-
-          {drafts.isPending && (
-            <p className="ot-muted">Cargando borradores...</p>
-          )}
-
-          {drafts.isError && (
-            <QueryError retry={() => void drafts.refetch()} />
-          )}
-
-          {drafts.isSuccess && drafts.data.length === 0 && (
-            <div className="py-8 text-center">
-              <FileText size={32} className="mx-auto ot-muted mb-3" />
-              <p>No tienes borradores pendientes.</p>
-              <Link
-                to="/solicitudes/nueva"
-                className="ot-link text-sm inline-block mt-3"
-              >
-                Crear solicitud
-              </Link>
-            </div>
-          )}
-
-          {(drafts.data ?? []).map(trip => (
-            <TripRow
-              key={trip.solicitud_id}
-              trip={trip}
-              draft
-            />
-          ))}
-        </section>
-      </div>
-
       <section className="ot-card space-y-3">
-        <h2>Solicitudes activas</h2>
+        <h2>Mis solicitudes activas</h2>
 
         {active.isPending && (
           <p className="ot-muted">Cargando solicitudes...</p>
@@ -365,6 +272,107 @@ export function Dashboard({
           Consultar historial
         </Link>
       </section>
+
+      <div className="grid lg:grid-cols-[1.2fr_1fr] gap-5">
+        <section className="ot-card space-y-3">
+          <div className="flex items-center gap-2">
+            <CalendarDays size={20} />
+            <h2>Próximos viajes</h2>
+          </div>
+
+          {confirmed.isPending && (
+            <p className="ot-muted">Cargando viajes...</p>
+          )}
+
+          {confirmed.isError && (
+            <QueryError retry={() => void confirmed.refetch()} />
+          )}
+
+          {confirmed.isSuccess && upcoming.length === 0 && (
+            <div className="py-4 text-center">
+              <Plane size={24} className="mx-auto ot-muted mb-2" />
+              <p>No hay próximos viajes confirmados.</p>
+              <p className="ot-muted text-xs mt-2">
+                Tus itinerarios confirmados aparecerán aquí.
+              </p>
+            </div>
+          )}
+
+          <div className="grid gap-4">
+            {upcoming.map(trip => (
+              <TripItineraryCard
+                key={trip.solicitud_id}
+                trip={trip}
+              />
+            ))}
+          </div>
+
+          <Link to="/viajes" className="ot-link text-sm">
+            Ver todos mis viajes
+          </Link>
+        </section>
+
+        <section className="ot-card space-y-3">
+          <div className="flex items-center gap-2">
+            <FileText size={20} />
+            <h2>Continuar borradores</h2>
+          </div>
+
+          {drafts.isPending && (
+            <p className="ot-muted">Cargando borradores...</p>
+          )}
+
+          {drafts.isError && (
+            <QueryError retry={() => void drafts.refetch()} />
+          )}
+
+          {drafts.isSuccess && drafts.data.length === 0 && (
+            <div className="py-4 text-center">
+              <FileText size={24} className="mx-auto ot-muted mb-2" />
+              <p>No tienes borradores pendientes.</p>
+              <Link
+                to="/solicitudes/nueva"
+                className="ot-link text-sm inline-block mt-3"
+              >
+                Crear solicitud
+              </Link>
+            </div>
+          )}
+
+          {(drafts.data ?? []).map(trip => (
+            <TripRow
+              key={trip.solicitud_id}
+              trip={trip}
+              draft
+            />
+          ))}
+        </section>
+      </div>
+
+
+      <section className="space-y-3">
+        <h2>Resumen personal</h2>
+
+        {personal.isError ? (
+          <QueryError retry={() => void personal.refetch()} />
+        ) : (
+          <div className="ot-card grid grid-cols-2 xl:grid-cols-4 gap-2">
+            <Metric label="Próximos viajes"
+              value={p.viajes_proximos}
+              icon={Plane} to="/viajes" />
+            <Metric label="Pendientes"
+              value={p.pendientes}
+              icon={Clock} to="/viajes" />
+            <Metric label="En gestión"
+              value={p.en_gestion}
+              icon={Briefcase} to="/viajes" />
+            <Metric label="Borradores"
+              value={p.borradores}
+              icon={FileText} to="/viajes" />
+          </div>
+        )}
+      </section>
+
     </div>
   )
 }

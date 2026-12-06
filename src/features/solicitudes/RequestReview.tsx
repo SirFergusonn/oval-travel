@@ -1,3 +1,4 @@
+import { FlightRoute } from '../../components/shared/FlightRoute'
 import { useState } from 'react'
 import {
   Plane, Hotel, Car, Users, Pencil,
@@ -278,13 +279,23 @@ export function RequestReview({
                   className="rounded-lg border p-3 space-y-2"
                   style={{ borderColor: 'var(--line)' }}
                 >
-                  <div className="font-semibold text-base">
-                    {s.tipo === 'vuelo'
-                      ? `${s.ciudad_origen || 'Origen'} → ${s.ciudad_destino || 'Destino'}`
-                      : s.tipo === 'hotel'
+                  {s.tipo === 'vuelo' ? (
+                    <>
+                      <FlightRoute
+                        origin={s.ciudad_origen || 'Origen'}
+                        destination={s.ciudad_destino || 'Destino'}
+                      />
+                      <p className="ot-muted text-xs">
+                        Códigos de referencia
+                      </p>
+                    </>
+                  ) : (
+                    <div className="font-semibold text-base">
+                      {s.tipo === 'hotel'
                         ? s.ciudad_destino || 'Ciudad por definir'
                         : `${s.direccion_recogida || 'Recogida'} → ${s.direccion_destino || 'Destino'}`}
-                  </div>
+                    </div>
+                  )}
 
                   <div className="ot-muted text-sm">
                     {formatDate(s.fecha_inicio)}

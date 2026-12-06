@@ -1,3 +1,4 @@
+import { FlightRoute } from '../../components/shared/FlightRoute'
 import { Plane, Hotel, Car } from 'lucide-react'
 import { formatDate } from '../../lib/utils'
 import { text, records } from './trip-detail'
@@ -58,6 +59,20 @@ export function TripServiceCard({
           <h3>{title}</h3>
         </div>
       </header>
+
+      {tipo === 'vuelo' && (
+        <>
+          <FlightRoute
+            origin={text(s.ciudad_origen, 'Origen')}
+            destination={text(s.ciudad_destino, 'Destino')}
+            originAirport={text(s.aeropuerto_origen)}
+            destinationAirport={text(s.aeropuerto_destino)}
+          />
+          <p className="ot-muted text-xs">
+            Códigos de referencia o aeropuertos registrados
+          </p>
+        </>
+      )}
 
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
         {tipo === 'vuelo' && (

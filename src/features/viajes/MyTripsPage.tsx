@@ -1,12 +1,9 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
-import {
-  Plane, Plus, Search, ArrowRight,
-  Hotel, Car, Users, CalendarDays,
-} from 'lucide-react'
+import { Plus, Search } from 'lucide-react'
+import { TripItineraryCard } from './TripItineraryCard'
 import { PageHeader } from '../../components/ui/PageHeader'
-import { StatusBadge } from '../../components/ui/StatusBadge'
 import { EmptyState } from '../../components/ui/EmptyState'
 import { QueryError } from '../../components/ui/QueryError'
 import { Pagination } from '../../components/ui/Pagination'
@@ -14,7 +11,6 @@ import { ESTADOS_SOLICITUD } from '../../config/travel'
 import { travelService } from '../../services/travel.service'
 import type { EstadoSolicitud } from '../../services/travel.service'
 import type { CorporateUser } from '../auth/auth.types'
-import { formatDate } from '../../lib/utils'
 
 const PAGE_SIZE = 15
 
@@ -50,7 +46,7 @@ export function MyTripsPage({
       <PageHeader
         section="Espacio personal"
         title="Mis viajes"
-        description="Consulta y administra tus solicitudes de viaje."
+        description="Todos tus itinerarios en un solo lugar."
         actions={
           <Link
             to="/solicitudes/nueva"
@@ -67,12 +63,12 @@ export function MyTripsPage({
           <label className="relative block">
             <Search
               size={17}
-              className="absolute left-3 top-3 ot-muted"
+              className="absolute left-3 top-1/2 -translate-y-1/2 ot-muted pointer-events-none"
             />
             <input
-              className="ot-input pl-10"
+              className="ot-input ot-search-input"
               aria-label="Buscar viajes"
-              placeholder="Buscar proyecto, destino o solicitud..."
+              placeholder="Buscar viajes..."
               value={search}
               onChange={e => {
                 setSearch(e.target.value)
@@ -124,85 +120,14 @@ export function MyTripsPage({
           />
         )}
 
-        {rows.map(v => (
-          <Link
-            key={v.solicitud_id}
-            to={`/viajes/${v.solicitud_id}`}
-            className="block rounded-lg border p-4 transition-colors hover:border-[var(--accent)]"
-            style={{ borderColor: 'var(--line)' }}
-          >
-            <div className="flex items-start gap-4">
-              <div
-                className="hidden sm:flex p-3 rounded-lg"
-                style={{
-                  background: 'var(--accent-soft)',
-                  color: 'var(--accent)',
-                }}
-              >
-                <Plane size={22} />
-              </div>
-
-              <div className="flex-1 min-w-0 space-y-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="ot-kicker">
-                    Solicitud #{v.consecutivo}
-                  </span>
-                  <StatusBadge estado={v.estado} />
-                </div>
-
-                <h3>
-                  {v.ciudad_origen && v.ciudad_destino
-                    ? `${v.ciudad_origen} → ${v.ciudad_destino}`
-                    : 'Itinerario por definir'}
-                </h3>
-
-                <p className="ot-muted text-sm">
-                  {v.codigo_proyecto} — {v.nombre_proyecto}
-                </p>
-
-                <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs ot-muted">
-                  <span className="inline-flex items-center gap-1.5">
-                    <CalendarDays size={14} />
-                    {formatDate(v.primera_fecha)}
-                  </span>
-
-                  <span className="inline-flex items-center gap-1.5">
-                    <Users size={14} />
-                    {v.cantidad_viajeros} viajeros
-                  </span>
-
-                  {v.tiene_hotel && (
-                    <span className="inline-flex items-center gap-1.5">
-                      <Hotel size={14} />
-                      Hotel
-                    </span>
-                  )}
-
-                  {v.tiene_traslado && (
-                    <span className="inline-flex items-center gap-1.5">
-                      <Car size={14} />
-                      Traslado
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex flex-wrap gap-2 text-xs">
-                  {v.soy_solicitante && (
-                    <span className="ot-muted">Solicitante</span>
-                  )}
-                  {v.soy_viajero && (
-                    <span className="ot-muted">Viajero</span>
-                  )}
-                </div>
-              </div>
-
-              <ArrowRight
-                size={18}
-                className="ot-muted shrink-0 mt-1"
-              />
-            </div>
-          </Link>
-        ))}
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+          {rows.map(trip => (
+            <TripItineraryCard
+              key={trip.solicitud_id}
+              trip={trip}
+            />
+          ))}
+        </div>
 
         {rows.length > 0 && (
           <Pagination

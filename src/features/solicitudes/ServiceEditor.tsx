@@ -1,7 +1,10 @@
+import { CityAutocomplete } from '../../components/shared/CityAutocomplete'
+import { useState } from 'react'
+import { FlightRoute } from '../../components/shared/FlightRoute'
 import { suggestedRooms } from './room-rules'
 import type { travelService } from '../../services/travel.service'
 import {
-  CIUDADES, AEROPUERTOS, AEROLINEAS,
+  AEROPUERTOS, AEROLINEAS,
   PAISES, ZONAS_HORARIAS,
 } from '../../config/travel-catalogs'
 import { Plane, Hotel, Car, Trash2 } from 'lucide-react'
@@ -56,6 +59,7 @@ export function ServiceEditor({
   onRemove,
 }: Props) {
   const Icon = icons[s.tipo]
+  const [expanded, setExpanded] = useState(true)
 
   function update<K extends keyof Servicio>(
     key: K,
@@ -69,8 +73,37 @@ export function ServiceEditor({
     label: string,
     type = 'text',
   ) {
+    if (key === 'ciudad_origen' || key === 'ciudad_destino') {
+      const countryKey = key === 'ciudad_origen'
+        ? 'pais_origen'
+        : 'pais_destino'
+
+      const airportKey = key === 'ciudad_origen'
+        ? 'aeropuerto_origen'
+        : 'aeropuerto_destino'
+
+      return (
+        <CityAutocomplete
+          label={label}
+          value={s[key]}
+          disabled={lockedRoute}
+          onChange={value => onChange({
+            ...s,
+            [key]: value,
+            [countryKey]: '',
+            [airportKey]: '',
+          })}
+          onSelect={city => onChange({
+            ...s,
+            [key]: city.city,
+            [countryKey]: city.country,
+            [airportKey]: '',
+          })}
+        />
+      )
+    }
+
     const options =
-      key.startsWith('ciudad_') ? CIUDADES :
       key.startsWith('pais_') ? PAISES :
       key.startsWith('zona_horaria_') ? ZONAS_HORARIAS :
       key === 'aerolinea' ? AEROLINEAS :
@@ -232,7 +265,7 @@ export function ServiceEditor({
   }
 
   return (
-    <section className="ot-card space-y-5">
+    <section className="ot-card ot-service-editor space-y-4">
       <header className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div
@@ -244,7 +277,11 @@ export function ServiceEditor({
           >
             <Icon size={20} />
           </div>
-          <h3>{title ?? `${labels[s.tipo]} ${index + 1}`}</h3>
+          <h3>
+              {s.tipo === 'vuelo'
+                ? `Trayecto ${index + 1}`
+                : title ?? `${labels[s.tipo]} ${index + 1}`}
+            </h3>
         </div>
 
         {removable && (<Button
@@ -255,12 +292,51 @@ export function ServiceEditor({
         </Button>)}
       </header>
 
+      {s.tipo === 'vuelo' && (
+        <FlightRoute
+          origin={s.ciudad_origen || 'Origen'}
+          destination={s.ciudad_destino || 'Destino'}
+          originAirport={s.aeropuerto_origen}
+          destinationAirport={s.aeropuerto_destino}
+        />
+      )}
+
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 ot-muted text-xs">
+        {s.fecha_inicio && <span>{s.fecha_inicio}</span>}
+        {s.tipo === 'vuelo' && s.aerolinea && (
+          <span>{s.aerolinea}</span>
+        )}
+        {s.tipo === 'vuelo' && s.franja_horaria_preferida && (
+          <span>{s.franja_horaria_preferida}</span>
+        )}
+        <span>
+          {s.viajeros.length} {s.viajeros.length === 1 ? 'viajero' : 'viajeros'}
+        </span>
+      </div>
+
+      <button
+        type="button"
+        className="ot-btn w-full"
+        aria-expanded={expanded}
+        aria-controls={`service-${s.id}`}
+        onClick={() => setExpanded(value => !value)}
+      >
+        {expanded ? 'Ocultar detalles' : 'Editar detalles'}
+        <span aria-hidden="true">{expanded ? '⌃' : '⌄'}</span>
+      </button>
+
+      <div
+        id={`service-${s.id}`}
+        hidden={!expanded}
+        className="space-y-4"
+      >
+
       <div
         className="rounded-lg px-4 py-3 space-y-2"
         style={{ background: 'var(--sunk)' }}
       >
         <div className="text-sm font-medium">
-          {s.viajeros.length} viajero(s)
+          {s.viajeros.length > 1 ? 'Itinerario compartido' : 'Asignación del servicio'}
         </div>
 
         <div className="ot-muted text-sm">
@@ -661,6 +737,7 @@ export function ServiceEditor({
         })}
       </div>
 
+      </div>
     </section>
   )
 }

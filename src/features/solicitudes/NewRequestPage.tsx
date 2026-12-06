@@ -482,7 +482,7 @@ export function NewRequestPage({
 
       <nav
         aria-label="Etapas de la solicitud"
-        className="grid grid-cols-5 gap-2"
+        className="ot-card grid grid-cols-5 gap-1 sm:gap-2"
       >
         {ETAPAS_SOLICITUD.map((label, i) => (
           <button
@@ -491,7 +491,7 @@ export function NewRequestPage({
             disabled={busy || i > step}
             onClick={() => setStep(i)}
             aria-current={step === i ? 'step' : undefined}
-            className="flex flex-col items-center gap-2 text-center"
+            className="min-w-0 flex flex-col items-center gap-1.5 text-center"
           >
             <span
               className="w-8 h-8 rounded-full flex items-center justify-center font-semibold"
@@ -591,13 +591,13 @@ export function NewRequestPage({
 
             <div>
               <div className="mb-2 font-medium">Tipo de itinerario</div>
-              <div className="grid sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-2">
                 {TIPOS_ITINERARIO.map(t => (
                   <button
                     key={t.value}
                     type="button"
                     aria-pressed={form.tipo_itinerario === t.value}
-                    className="rounded-lg border p-4 text-left"
+                    className="rounded-xl border px-2 py-3 text-center min-w-0"
                     style={{
                       borderColor: form.tipo_itinerario === t.value
                         ? 'var(--accent)'
@@ -608,8 +608,8 @@ export function NewRequestPage({
                     }}
                     onClick={() => changeItinerary(t.value)}
                   >
-                    <div className="font-semibold">{t.label}</div>
-                    <div className="ot-muted text-xs mt-1">
+                    <div className="font-semibold text-xs sm:text-sm">{t.label}</div>
+                    <div className="ot-muted text-xs mt-1 hidden sm:block">
                       {t.description}
                     </div>
                   </button>

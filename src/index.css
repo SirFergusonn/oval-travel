@@ -25,7 +25,7 @@
   --bad: #F0706A;
 
   --f-head: var(--f-body);
-  --f-body: Aptos, Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease: cubic-bezier(.2,.7,.2,1);
   --radius: 16px;
   color-scheme: dark;
@@ -250,4 +250,320 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 
 .ot-mobile-tab[aria-current="page"] {
   font-weight: 600;
+}
+
+/* Oval Travel — itinerary cards */
+
+.ot-itinerary {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  gap: 18px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 4px 18px rgba(0,0,0,.04);
+  transition: border-color .18s var(--ease),
+              box-shadow .18s var(--ease);
+  touch-action: manipulation;
+}
+
+.ot-itinerary:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 26px rgba(0,0,0,.08);
+}
+
+.ot-itinerary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ot-itinerary-reference {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ot-itinerary-route {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 64px minmax(0,1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.ot-itinerary-city {
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 750;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.ot-itinerary-path {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+}
+
+.ot-itinerary-path span {
+  flex: 1;
+  border-top: 1px dashed var(--muted);
+}
+
+.ot-itinerary-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px dashed var(--line);
+  padding-top: 16px;
+}
+
+.ot-itinerary-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ot-itinerary-project {
+  margin-top: auto;
+}
+
+.ot-itinerary-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 650;
+  font-size: 13px;
+}
+
+@media (max-width: 767px) {
+  .ot-itinerary {
+    padding: 16px;
+    gap: 16px;
+    border-radius: 20px;
+  }
+
+  .ot-itinerary-route {
+    grid-template-columns: minmax(0,1fr) 48px minmax(0,1fr);
+    gap: 8px;
+  }
+
+  .ot-itinerary-action {
+    min-height: 48px;
+  }
+}
+
+
+/* Dashboard compacto y compatibilidad móvil */
+
+.ot-dashboard-metric {
+  display: block;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--canvas);
+  transition: background .18s ease;
+}
+
+.ot-dashboard-metric:hover {
+  background: var(--accent-soft);
+}
+
+.ot-dashboard-metric svg {
+  flex-shrink: 0;
+}
+
+.ot-input.ot-search-input {
+  padding-left: 40px;
+}
+
+.ot-input,
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"] {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"] {
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .ot-dashboard-metric {
+    padding: 10px;
+  }
+
+  .ot-dashboard-metric .ot-muted {
+    line-height: 1.35;
+  }
+
+  input[type="date"],
+  input[type="datetime-local"],
+  input[type="time"] {
+    -webkit-appearance: none;
+    appearance: none;
+    min-height: 46px;
+    font-size: 16px;
+  }
+
+  input::-webkit-date-and-time-value {
+    text-align: left;
+    min-width: 0;
+  }
+}
+
+/* Rutas aéreas reutilizables */
+
+.ot-flight-route {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(36px, .6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.ot-flight-code {
+  font-size: clamp(26px, 5vw, 36px);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+  color: var(--fg);
+}
+
+.ot-flight-city {
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+}
+
+@media (max-width: 480px) {
+  .ot-flight-route {
+    gap: 8px;
+  }
+}
+
+
+/* Oval Travel: pulido final */
+
+.ot-service-editor {
+  min-width: 0;
+}
+
+.ot-service-editor [hidden] {
+  display: none !important;
+}
+
+.ot-flight-city {
+  overflow-wrap: anywhere;
+}
+
+.ot-btn:focus-visible,
+.ot-input:focus-visible,
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.ot-card input[readonly] {
+  background: var(--canvas);
+}
+
+.ot-btn svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .ot-service-editor {
+    padding: 14px;
+  }
+
+  .ot-service-editor .ot-flight-route {
+    padding-block: 4px;
+  }
+
+  .ot-service-editor .ot-flight-code {
+    font-size: 28px;
+  }
+
+  .ot-service-editor .ot-flight-city {
+    font-size: 12px;
+  }
+
+  .ot-service-editor .ot-btn {
+    min-height: 44px;
+  }
+
+  .ot-card {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ot-btn,
+  .ot-card,
+  .ot-mobile-tab {
+    transition: none;
+  }
+}
+
+/* Buscador internacional de ciudades */
+
+.ot-input.ot-city-input {
+  padding-right: 36px;
+}
+
+.ot-city-options {
+  position: absolute;
+  z-index: 30;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 6px;
+  padding: 4px;
+  max-height: 260px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .16);
+}
+
+.ot-city-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.ot-city-option:hover,
+.ot-city-option.active {
+  background: var(--accent-soft);
 }

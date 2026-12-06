@@ -17,7 +17,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="p-2 rounded-lg hover:bg-white/10"
+      className="min-w-11 min-h-11 shrink-0 flex items-center justify-center rounded-xl hover:bg-white/10"
       aria-label={theme === 'dark' ? 'Activar tema claro' : 'Activar tema oscuro'}
       title="Cambiar tema"
     >
