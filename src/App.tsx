@@ -1,3 +1,9 @@
+import { MaestrosPage } from './features/administracion/MaestrosPage'
+import { ImportacionesPage } from './features/administracion/ImportacionesPage'
+import { CalendarioPage } from './features/calendario/CalendarioPage'
+import { CostosPage } from './features/costos/CostosPage'
+import { GestionDetalle } from './features/gestion/GestionDetalle'
+import { GestionPage } from './features/gestion/GestionPage'
 import { ProfilePage } from './features/perfil/ProfilePage'
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -131,14 +137,67 @@ function App() {
             element={<ModulePending title={item.label} />} />
         ))}
 
-        {managementNavigation.map(item => (
+        <Route
+          path="/gestion"
+          element={canManage(user.rol)
+            ? <GestionPage />
+            : <Navigate to="/" replace />}
+        />
+
+        <Route
+          path="/gestion/:id"
+          element={canManage(user.rol)
+            ? <GestionDetalle />
+            : <Navigate to="/" replace />}
+        />
+
+        <Route
+          path="/calendario"
+          element={canManage(user.rol)
+            ? <CalendarioPage />
+            : <Navigate to="/" replace />}
+        />
+
+        <Route
+          path="/costos"
+          element={canManage(user.rol)
+            ? <CostosPage />
+            : <Navigate to="/" replace />}
+        />
+
+        {managementNavigation.filter(
+          item => !['/gestion', '/calendario', '/costos', '/colaboradores'].includes(item.path)
+        ).map(item => (
           <Route key={item.path} path={item.path}
             element={canManage(user.rol)
               ? <ModulePending title={item.label} />
               : <Navigate to="/" replace />} />
         ))}
 
-        {adminNavigation.map(item => (
+        <Route
+          path="/colaboradores"
+          element={canManage(user.rol)
+            ? <MaestrosPage />
+            : <Navigate to="/" replace />}
+        />
+
+        <Route
+          path="/usuarios"
+          element={user.rol === 'administrador'
+            ? <MaestrosPage key="usuarios" usuarios />
+            : <Navigate to="/" replace />}
+        />
+
+        <Route
+          path="/importaciones"
+          element={user.rol === 'administrador'
+            ? <ImportacionesPage />
+            : <Navigate to="/" replace />}
+        />
+
+        {adminNavigation.filter(
+          item => !['/usuarios', '/importaciones'].includes(item.path)
+        ).map(item => (
           <Route key={item.path} path={item.path}
             element={user.rol === 'administrador'
               ? <ModulePending title={item.label} />
