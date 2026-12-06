@@ -1,3 +1,4 @@
+import { suggestedRooms } from './room-rules'
 import type { travelService } from '../../services/travel.service'
 import {
   CIUDADES, AEROPUERTOS, AEROLINEAS,
@@ -136,13 +137,7 @@ export function ServiceEditor({
                       tipo_habitacion: value,
                       cantidad_habitaciones:
                         s.cantidad_habitaciones ||
-                        String(Math.max(
-                          1,
-                          Math.ceil(
-                            s.viajeros.length /
-                            (value === 'Doble' || value === 'Twin' ? 2 : 1),
-                          ),
-                        )),
+                        String(suggestedRooms(value, s.viajeros.length)),
                     })
                   }
                   className="rounded-lg border p-3 text-left transition-colors"
@@ -397,28 +392,11 @@ export function ServiceEditor({
                   onClick={() =>
                     update(
                       'cantidad_habitaciones',
-                      String(Math.max(
-                        1,
-                        Math.ceil(
-                          s.viajeros.length /
-                          (
-                            s.tipo_habitacion === 'Doble' ||
-                            s.tipo_habitacion === 'Twin'
-                              ? 2 : 1
-                          ),
-                        ),
-                      )),
+                      String(suggestedRooms(s.tipo_habitacion, s.viajeros.length)),
                     )
                   }
                 >
-                  Usar {Math.max(
-                    1,
-                    Math.ceil(
-                      s.viajeros.length /
-                      (['Doble', 'Twin'].includes(s.tipo_habitacion)
-                        ? 2 : 1),
-                    ),
-                  )} habitaciones sugeridas
+                  Usar {suggestedRooms(s.tipo_habitacion, s.viajeros.length)} habitaciones sugeridas
                 </button>
               )}
             </div>
