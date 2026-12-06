@@ -1,3 +1,5 @@
+import { UserAvatar } from '../../components/shared/UserAvatar'
+import { avatarService } from '../../services/avatar.service'
 import { createId } from '../../lib/utils'
 import {
   prepareFlights,
@@ -202,6 +204,24 @@ export function NewRequestPage({
     queryKey: ['eligible-employees', user.usuario_id, employeeSearch],
     queryFn: () => travelService.colaboradores(employeeSearch),
   })
+
+  const avatarIds = Array.from(new Set([
+    ...form.viajeros.map(v => v.empleado_id),
+    ...(employeeOpen ? (employees.data ?? []).map(e => e.id) : []),
+  ])).sort()
+
+  const avatarIdentities = useQuery({
+    queryKey: ['avatar-identities', user.usuario_id, avatarIds],
+    queryFn: () => avatarService.identidades(avatarIds),
+    enabled: avatarIds.length > 0,
+    staleTime: 5 * 60 * 1000,
+  })
+
+  const avatarUsers = Object.fromEntries(
+    (avatarIdentities.data ?? []).map(
+      item => [item.empleado_id, item.usuario_id],
+    ),
+  )
 
   function changeItinerary(
     tipo: SolicitudForm['tipo_itinerario'],
@@ -618,7 +638,11 @@ export function NewRequestPage({
             </div>
 
             <div className="space-y-3">
-              <h3>Viajeros</h3>
+              <h3>¿Con quién viajas?</h3>
+              <p className="ot-muted text-sm">
+                Equipo de viaje · {form.viajeros.length}{' '}
+                {form.viajeros.length === 1 ? 'viajero' : 'viajeros'}
+              </p>
 
               {form.viajeros.map(v => (
                 <div
@@ -626,7 +650,12 @@ export function NewRequestPage({
                   className="flex items-center justify-between rounded-lg border px-3 py-1"
                   style={{ borderColor: 'var(--line)' }}
                 >
-                  <div className="flex-1 min-w-0 pr-3 space-y-2">
+                  <div className="flex-1 min-w-0 pr-3 flex items-center gap-3">
+                    <UserAvatar
+                      userId={avatarUsers[v.empleado_id]}
+                      name={v.nombre}
+                      className="w-9 h-9 text-xs"
+                    />
                     <span>{v.nombre}</span>
                   </div>
                   <Button
@@ -641,13 +670,14 @@ export function NewRequestPage({
 
               <Button onClick={() => setEmployeeOpen(!employeeOpen)}>
                 <Plus size={16} />
-                {employeeOpen ? 'Cerrar búsqueda' : 'Agregar colaborador'}
+                {employeeOpen ? 'Cerrar búsqueda' : 'Agregar compañero'}
               </Button>
 
               {employeeOpen && (
                 <div className="space-y-2">
 <Field
-                label="Buscar colaborador"
+                label="Buscar por nombre"
+                placeholder="Nombre de tu compañero"
                 value={employeeSearch}
                 onChange={e => setEmployeeSearch(e.target.value)}
               />
@@ -699,7 +729,14 @@ export function NewRequestPage({
                         ),
                       }))}
                     >
-                      {e.nombre}
+                      <span className="flex items-center gap-3 min-w-0 text-left">
+                        <UserAvatar
+                          userId={avatarUsers[e.id]}
+                          name={e.nombre}
+                          className="w-8 h-8 text-xs"
+                        />
+                        <span>{e.nombre}</span>
+                      </span>
                       <Plus size={16} />
                     </button>
                   ))}
@@ -820,6 +857,7 @@ export function NewRequestPage({
                   key={s.id}
                   servicio={s}
                   viajeros={form.viajeros}
+                  avatarUsers={avatarUsers}
                   preferencias={preferences.data ?? []}
                   flights={form.servicios.filter(
                     item => item.tipo === 'vuelo',
@@ -882,6 +920,7 @@ export function NewRequestPage({
 
         {step === 4 && (
           <RequestReview
+            avatarUsers={avatarUsers}
             form={form}
             projectName={
               projects.data?.find(

@@ -64,6 +64,18 @@ async function compress(file: File): Promise<Blob> {
 }
 
 export const avatarService = {
+  async identidades(empleados: string[]) {
+    if (!empleados.length) return []
+
+    const { data, error } = await supabase.rpc(
+      'identidades_avatares',
+      { p_empleados: empleados },
+    )
+
+    if (error) throw error
+    return data ?? []
+  },
+
   async obtener(userId: string) {
     const { data, error } = await supabase.storage
       .from(BUCKET)

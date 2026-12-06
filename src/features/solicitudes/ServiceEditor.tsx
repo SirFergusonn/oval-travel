@@ -1,3 +1,4 @@
+import { UserAvatar } from '../../components/shared/UserAvatar'
 import { SuggestedFlight } from '../../components/shared/SuggestedFlight'
 import { formatFlightPreference } from '../../config/flight-time'
 import { FlightTimeSelector } from '../../components/shared/FlightTimeSelector'
@@ -23,6 +24,7 @@ import type {
 } from './solicitud.types'
 
 interface Props {
+  avatarUsers?: Record<string, string>
   servicio: Servicio
   viajeros: Viajero[]
   preferencias?: Awaited<
@@ -51,6 +53,7 @@ const icons = {
 }
 
 export function ServiceEditor({
+  avatarUsers = {},
   servicio: s,
   viajeros,
   preferencias = [],
@@ -381,6 +384,11 @@ export function ServiceEditor({
                       key={v.empleado_id}
                       onClick={() => onPersonalize(v.empleado_id)}
                     >
+                      <UserAvatar
+                        userId={avatarUsers[v.empleado_id]}
+                        name={v.nombre}
+                        className="w-7 h-7 text-xs"
+                      />
                       {v.nombre}
                     </Button>
                   ))}
@@ -590,6 +598,11 @@ export function ServiceEditor({
                   type="checkbox"
                   checked={!!a}
                   onChange={() => toggleTraveler(v.empleado_id)}
+                />
+                <UserAvatar
+                  userId={avatarUsers[v.empleado_id]}
+                  name={v.nombre}
+                  className="w-8 h-8 text-xs"
                 />
                 <span className="font-medium">{v.nombre}</span>
               </label>

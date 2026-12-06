@@ -1809,6 +1809,13 @@ export type Database = {
           usuario_id: string
         }[]
       }
+      identidades_avatares: {
+        Args: { p_empleados: string[] }
+        Returns: {
+          empleado_id: string
+          usuario_id: string
+        }[]
+      }
       listar_colaboradores_elegibles: {
         Args: { p_busqueda?: string }
         Returns: {

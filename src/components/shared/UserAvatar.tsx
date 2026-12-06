@@ -6,7 +6,7 @@ export function UserAvatar({
   name,
   className = 'w-9 h-9',
 }: {
-  userId: string
+  userId?: string
   name: string
   className?: string
 }) {

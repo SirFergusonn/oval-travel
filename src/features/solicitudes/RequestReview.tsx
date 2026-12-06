@@ -1,3 +1,4 @@
+import { UserAvatar } from '../../components/shared/UserAvatar'
 import { formatFlightPreference } from '../../config/flight-time'
 import { FlightRoute } from '../../components/shared/FlightRoute'
 import { useState } from 'react'
@@ -43,12 +44,14 @@ function transportLabel(value: string) {
 }
 
 export function RequestReview({
+  avatarUsers = {},
   form,
   projectName,
   preferencias,
   onEdit,
   editingPending,
 }: {
+  avatarUsers?: Record<string, string>
   form: SolicitudForm
   projectName?: string
   preferencias: Awaited<ReturnType<typeof travelService.preferencias>>
@@ -100,9 +103,14 @@ export function RequestReview({
           {form.viajeros.map(v => (
             <span
               key={v.empleado_id}
-              className="rounded-lg px-3 py-2 text-sm"
+              className="rounded-lg px-3 py-2 text-sm inline-flex items-center gap-2"
               style={{ background: 'var(--sunk)' }}
             >
+              <UserAvatar
+                userId={avatarUsers[v.empleado_id]}
+                name={v.nombre}
+                className="w-8 h-8 text-xs"
+              />
               {v.nombre}
             </span>
           ))}
@@ -183,7 +191,14 @@ export function RequestReview({
               className="rounded-lg border p-3 space-y-2"
               style={{ borderColor: 'var(--line)' }}>
               <summary className="cursor-pointer font-medium">
-                {v.nombre}
+                <span className="inline-flex items-center gap-2">
+                  <UserAvatar
+                    userId={avatarUsers[v.empleado_id]}
+                    name={v.nombre}
+                    className="w-8 h-8 text-xs"
+                  />
+                  {v.nombre}
+                </span>
                 <span className="ot-muted block text-xs mt-1">
                   {assigned.filter(s => s.tipo === 'vuelo').length}
                   {' vuelos · '}
@@ -391,7 +406,12 @@ export function RequestReview({
                           key={a.empleado_id}
                           className="text-sm space-y-1"
                         >
-                          <div className="font-medium">
+                          <div className="font-medium flex items-center gap-2">
+                            <UserAvatar
+                              userId={avatarUsers[a.empleado_id]}
+                              name={traveler?.nombre || 'Viajero'}
+                              className="w-7 h-7 text-xs"
+                            />
                             {traveler?.nombre || 'Viajero'}
                           </div>
 
