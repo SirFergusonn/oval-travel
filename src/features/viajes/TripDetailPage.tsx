@@ -60,7 +60,7 @@ export function TripDetailPage({
 
   const owner = d.soy_solicitante === true
   const canCancel = owner &&
-    (estado === 'borrador' || estado === 'pendiente')
+    estado === 'pendiente'
 
   const travelers = records(d.viajeros)
   const services = records(d.servicios)
@@ -192,7 +192,7 @@ export function TripDetailPage({
 
       <PageHeader
         section="Espacio personal / Mis viajes"
-        title={`Solicitud #${text(d.consecutivo, '—')}`}
+        title={estado === 'borrador' ? 'Borrador' : `Solicitud #${text(d.consecutivo, '—')}`}
         description="Información consolidada del viaje."
         actions={<StatusBadge estado={estado} />}
       />

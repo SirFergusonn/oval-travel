@@ -999,7 +999,7 @@ export type Database = {
           clave_creacion: string | null
           comentarios: string | null
           confirmada_at: string | null
-          consecutivo: number
+          consecutivo: number | null
           created_at: string
           duplicada_de: string | null
           enviada_at: string | null
@@ -1020,7 +1020,7 @@ export type Database = {
           clave_creacion?: string | null
           comentarios?: string | null
           confirmada_at?: string | null
-          consecutivo?: never
+          consecutivo?: number | null
           created_at?: string
           duplicada_de?: string | null
           enviada_at?: string | null
@@ -1042,7 +1042,7 @@ export type Database = {
           clave_creacion?: string | null
           comentarios?: string | null
           confirmada_at?: string | null
-          consecutivo?: never
+          consecutivo?: number | null
           created_at?: string
           duplicada_de?: string | null
           enviada_at?: string | null
@@ -1130,7 +1130,7 @@ export type Database = {
           clave_creacion: string | null
           comentarios: string | null
           confirmada_at: string | null
-          consecutivo: number
+          consecutivo: number | null
           created_at: string
           duplicada_de: string | null
           enviada_at: string | null
@@ -1179,7 +1179,7 @@ export type Database = {
           clave_creacion: string | null
           comentarios: string | null
           confirmada_at: string | null
-          consecutivo: number
+          consecutivo: number | null
           created_at: string
           duplicada_de: string | null
           enviada_at: string | null
@@ -1277,7 +1277,7 @@ export type Database = {
           clave_creacion: string | null
           comentarios: string | null
           confirmada_at: string | null
-          consecutivo: number
+          consecutivo: number | null
           created_at: string
           duplicada_de: string | null
           enviada_at: string | null
@@ -1311,7 +1311,7 @@ export type Database = {
           clave_creacion: string | null
           comentarios: string | null
           confirmada_at: string | null
-          consecutivo: number
+          consecutivo: number | null
           created_at: string
           duplicada_de: string | null
           enviada_at: string | null
@@ -1345,7 +1345,7 @@ export type Database = {
           clave_creacion: string | null
           comentarios: string | null
           confirmada_at: string | null
-          consecutivo: number
+          consecutivo: number | null
           created_at: string
           duplicada_de: string | null
           enviada_at: string | null
@@ -1374,7 +1374,7 @@ export type Database = {
           clave_creacion: string | null
           comentarios: string | null
           confirmada_at: string | null
-          consecutivo: number
+          consecutivo: number | null
           created_at: string
           duplicada_de: string | null
           enviada_at: string | null
@@ -1415,7 +1415,7 @@ export type Database = {
           clave_creacion: string | null
           comentarios: string | null
           confirmada_at: string | null
-          consecutivo: number
+          consecutivo: number | null
           created_at: string
           duplicada_de: string | null
           enviada_at: string | null
@@ -1480,7 +1480,7 @@ export type Database = {
           clave_creacion: string | null
           comentarios: string | null
           confirmada_at: string | null
-          consecutivo: number
+          consecutivo: number | null
           created_at: string
           duplicada_de: string | null
           enviada_at: string | null
@@ -1517,7 +1517,7 @@ export type Database = {
           clave_creacion: string | null
           comentarios: string | null
           confirmada_at: string | null
-          consecutivo: number
+          consecutivo: number | null
           created_at: string
           duplicada_de: string | null
           enviada_at: string | null
@@ -1555,7 +1555,7 @@ export type Database = {
           clave_creacion: string | null
           comentarios: string | null
           confirmada_at: string | null
-          consecutivo: number
+          consecutivo: number | null
           created_at: string
           duplicada_de: string | null
           enviada_at: string | null
@@ -1584,7 +1584,7 @@ export type Database = {
           clave_creacion: string | null
           comentarios: string | null
           confirmada_at: string | null
-          consecutivo: number
+          consecutivo: number | null
           created_at: string
           duplicada_de: string | null
           enviada_at: string | null
@@ -1637,7 +1637,7 @@ export type Database = {
           clave_creacion: string | null
           comentarios: string | null
           confirmada_at: string | null
-          consecutivo: number
+          consecutivo: number | null
           created_at: string
           duplicada_de: string | null
           enviada_at: string | null
@@ -1675,7 +1675,7 @@ export type Database = {
           clave_creacion: string | null
           comentarios: string | null
           confirmada_at: string | null
-          consecutivo: number
+          consecutivo: number | null
           created_at: string
           duplicada_de: string | null
           enviada_at: string | null
@@ -1710,7 +1710,7 @@ export type Database = {
           clave_creacion: string | null
           comentarios: string | null
           confirmada_at: string | null
-          consecutivo: number
+          consecutivo: number | null
           created_at: string
           duplicada_de: string | null
           enviada_at: string | null
@@ -1757,7 +1757,7 @@ export type Database = {
           clave_creacion: string | null
           comentarios: string | null
           confirmada_at: string | null
-          consecutivo: number
+          consecutivo: number | null
           created_at: string
           duplicada_de: string | null
           enviada_at: string | null
@@ -1888,6 +1888,10 @@ export type Database = {
         }[]
       }
       listar_mis_reservas: { Args: { p_solicitud_id: string }; Returns: Json }
+      eliminar_borrador: {
+        Args: { p_solicitud_id: string }
+        Returns: boolean
+      }
       listar_mis_viajes: {
         Args: {
           p_busqueda?: string
@@ -1900,7 +1904,7 @@ export type Database = {
           ciudad_destino: string
           ciudad_origen: string
           codigo_proyecto: string
-          consecutivo: number
+          consecutivo: number | null
           estado: Database["public"]["Enums"]["estado_solicitud"]
           nombre_proyecto: string
           primera_fecha: string
@@ -2053,7 +2057,7 @@ export type Database = {
           clave_creacion: string | null
           comentarios: string | null
           confirmada_at: string | null
-          consecutivo: number
+          consecutivo: number | null
           created_at: string
           duplicada_de: string | null
           enviada_at: string | null

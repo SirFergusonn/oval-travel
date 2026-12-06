@@ -1,3 +1,4 @@
+import { DeleteDraftButton } from '../viajes/DeleteDraftButton'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import {
@@ -75,6 +76,7 @@ function TripRow({
   draft?: boolean
 }) {
   return (
+    <div>
     <Link
       to={draft
         ? `/solicitudes/${trip.solicitud_id}/editar`
@@ -116,6 +118,12 @@ function TripRow({
 
       <ArrowRight size={17} className="ot-muted shrink-0" />
     </Link>
+      {draft && trip.soy_solicitante && (
+        <div className="flex justify-end">
+          <DeleteDraftButton id={trip.solicitud_id} />
+        </div>
+      )}
+    </div>
   )
 }
 

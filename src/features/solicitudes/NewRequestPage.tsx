@@ -12,7 +12,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useBlocker, useNavigate } from 'react-router-dom'
 import {
-  ArrowLeft, ArrowRight, Plus, Save, Send, X,
+  ArrowLeft, ArrowRight, Plus, Save, Send, X, Trash2,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '../../components/ui/Button'
@@ -273,7 +273,7 @@ export function NewRequestPage({
   }
 
   const persist = useCallback(async (send = false) => {
-    if (lock.current) return false
+    if (lock.current || allowNavigation.current) return false
 
     if (!navigator.onLine) {
       setError(
@@ -480,6 +480,52 @@ export function NewRequestPage({
     persist,
   ])
 
+  async function discardDraft() {
+    if (editingPending || lock.current) return
+
+    if (!window.confirm(
+      '¿Deseas eliminar este borrador? Esta acción no se puede deshacer.',
+    )) return
+
+    lock.current = true
+    setBusy(true)
+
+    try {
+      if (draft.current) {
+        await travelService.eliminarBorrador(draft.current.id)
+      }
+
+      allowNavigation.current = true
+
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ['my-trips', user.usuario_id],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ['dashboard-personal', user.usuario_id],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ['trip-detail', user.usuario_id],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ['request-edit', user.usuario_id],
+        }),
+      ])
+
+      toast.success('Borrador descartado.')
+      navigate('/viajes', { replace: true })
+    } catch (e) {
+      toast.error(
+        typeof e === 'object' && e !== null && 'message' in e
+          ? String(e.message)
+          : 'No fue posible eliminar el borrador.',
+      )
+    } finally {
+      lock.current = false
+      setBusy(false)
+    }
+  }
+
   const serviceType: TipoServicio | null =
     step === 1 ? 'vuelo'
       : step === 2 ? 'hotel'
@@ -499,6 +545,20 @@ export function NewRequestPage({
         }
         description="Organiza tu itinerario corporativo."
       />
+
+      {!editingPending && (
+        <div className="flex justify-end">
+          <button
+            type="button"
+            disabled={busy || !online}
+            onClick={() => void discardDraft()}
+            className="inline-flex items-center gap-2 text-sm text-red-600 dark:text-red-400 disabled:opacity-50"
+          >
+            <Trash2 size={16} />
+            Descartar borrador
+          </button>
+        </div>
+      )}
 
       <nav
         aria-label="Etapas de la solicitud"

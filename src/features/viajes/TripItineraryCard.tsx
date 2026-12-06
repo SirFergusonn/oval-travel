@@ -1,3 +1,4 @@
+import { DeleteDraftButton } from './DeleteDraftButton'
 import { summaryCityIata } from '../../config/travel-catalogs'
 import { FlightRoute } from '../../components/shared/FlightRoute'
 import { Link } from 'react-router-dom'
@@ -16,6 +17,7 @@ export function TripItineraryCard({ trip }: { trip: Viaje }) {
   )
 
   return (
+    <div className="min-w-0">
     <Link
       to={draft
         ? `/solicitudes/${trip.solicitud_id}/editar`
@@ -24,7 +26,9 @@ export function TripItineraryCard({ trip }: { trip: Viaje }) {
     >
       <div className="ot-itinerary-top">
         <span className="ot-itinerary-reference">
-          Solicitud #{trip.consecutivo}
+          {trip.estado === 'borrador'
+            ? 'Borrador'
+            : `Solicitud #${trip.consecutivo ?? '—'}`}
         </span>
         <StatusBadge estado={trip.estado} />
       </div>
@@ -96,5 +100,11 @@ export function TripItineraryCard({ trip }: { trip: Viaje }) {
         <ArrowRight size={17} />
       </div>
     </Link>
+      {draft && trip.soy_solicitante && (
+        <div className="flex justify-end">
+          <DeleteDraftButton id={trip.solicitud_id} />
+        </div>
+      )}
+    </div>
   )
 }

@@ -190,6 +190,16 @@ export const travelService = {
     return data
   },
 
+  async eliminarBorrador(id: string) {
+    const { data, error } = await supabase.rpc(
+      'eliminar_borrador',
+      { p_solicitud_id: id },
+    )
+    if (error) throw error
+    if (!data) throw new Error('No se eliminó el borrador.')
+    return data
+  },
+
   async cancelar(
     id: string,
     version: number,
