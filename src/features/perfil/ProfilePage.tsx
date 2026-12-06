@@ -1,3 +1,4 @@
+import { ProfileAvatar } from './ProfileAvatar'
 import { AirlineAutocomplete } from '../../components/shared/AirlineAutocomplete'
 import { BaggageSelector } from '../../components/shared/BaggageSelector'
 import { useState } from 'react'
@@ -71,6 +72,8 @@ function ProfileForm({
             <UserRound size={20} />
             <h2>Información personal</h2>
           </div>
+
+          <ProfileAvatar user={user} />
 
           <div className="grid sm:grid-cols-2 gap-4">
             <Field label="Nombre" value={user.nombre} readOnly />

@@ -1,3 +1,4 @@
+import { UserAvatar } from '../shared/UserAvatar'
 import { useState, type ReactNode } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { Menu, X, LogOut, Bell } from 'lucide-react'
@@ -104,7 +105,11 @@ export function AppLayout({
         <Link to="/perfil"
           className="flex w-11 h-11 rounded-full bg-white/15 items-center justify-center font-semibold shrink-0"
           onClick={() => setMenuOpen(false)} aria-label="Mi perfil">
-          {user.nombre.split(' ').slice(0, 2).map(s => s[0]).join('').toUpperCase()}
+          <UserAvatar
+            userId={user.usuario_id}
+            name={user.nombre}
+            className="w-11 h-11 text-sm"
+          />
         </Link>
       </header>
 
