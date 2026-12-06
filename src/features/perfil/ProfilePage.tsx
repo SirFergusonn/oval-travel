@@ -1,3 +1,4 @@
+import { BaggageSelector } from '../../components/shared/BaggageSelector'
 import { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { UserRound, Plane, Luggage, Save } from 'lucide-react'
@@ -141,34 +142,21 @@ function ProfileForm({
             Podrás modificarlo en cada solicitud.
           </p>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {([
-              ['p_mochila', 'Mochila'],
-              ['p_equipaje_10kg', 'Cabina · 10 kg'],
-              ['p_equipaje_15kg', 'Bodega · 15 kg'],
-              ['p_equipaje_23kg', 'Bodega · 23 kg'],
-            ] as const).map(([key, label]) => (
-              <label
-                key={key}
-                className="rounded-lg border p-4 flex items-center gap-3 cursor-pointer"
-                style={{
-                  borderColor: form[key]
-                    ? 'var(--accent)'
-                    : 'var(--line)',
-                  background: form[key]
-                    ? 'var(--accent-soft)'
-                    : 'var(--sunk)',
-                }}
-              >
-                <input
-                  type="checkbox"
-                  checked={form[key]}
-                  onChange={e => update(key, e.target.checked)}
-                />
-                <span>{label}</span>
-              </label>
-            ))}
-          </div>
+          <BaggageSelector
+            value={{
+              equipaje_mochila: form.p_mochila,
+              equipaje_10kg: form.p_equipaje_10kg,
+              equipaje_15kg: form.p_equipaje_15kg,
+              equipaje_23kg: form.p_equipaje_23kg,
+            }}
+            onChange={value => setForm(old => ({
+              ...old,
+              p_mochila: value.equipaje_mochila === true,
+              p_equipaje_10kg: value.equipaje_10kg === true,
+              p_equipaje_15kg: value.equipaje_15kg === true,
+              p_equipaje_23kg: value.equipaje_23kg === true,
+            }))}
+          />
         </section>
 
         <section className="ot-card space-y-4">

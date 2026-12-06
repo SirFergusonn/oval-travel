@@ -1,3 +1,4 @@
+import { BaggageSelector } from '../../components/shared/BaggageSelector'
 import { CityAutocomplete } from '../../components/shared/CityAutocomplete'
 import { useState } from 'react'
 import { FlightRoute } from '../../components/shared/FlightRoute'
@@ -641,40 +642,21 @@ export function ServiceEditor({
                       Equipaje
                     </div>
 
-                    <div className="flex flex-wrap gap-2">
-                      {EQUIPAJES.map(eq => {
-                        const selected =
-                          a[eq.key] ?? pref?.[eq.key] ?? false
-
-                        return (
-                          <button
-                            key={eq.key}
-                            type="button"
-                            aria-pressed={selected}
-                            onClick={() =>
-                              updateAssignment(v.empleado_id, {
-                                [eq.key]: !selected,
-                              })
-                            }
-                            className="rounded-lg border px-3 py-2 text-sm font-medium"
-                            style={{
-                              borderColor: selected
-                                ? 'var(--accent)'
-                                : 'var(--line)',
-                              background: selected
-                                ? 'var(--accent-soft)'
-                                : 'transparent',
-                              color: selected
-                                ? 'var(--accent)'
-                                : undefined,
-                            }}
-                          >
-                            {selected ? '✓ ' : ''}
-                            {eq.label}
-                          </button>
-                        )
-                      })}
-                    </div>
+                    <BaggageSelector
+                      value={{
+                        equipaje_mochila:
+                          a.equipaje_mochila ?? pref?.equipaje_mochila,
+                        equipaje_10kg:
+                          a.equipaje_10kg ?? pref?.equipaje_10kg,
+                        equipaje_15kg:
+                          a.equipaje_15kg ?? pref?.equipaje_15kg,
+                        equipaje_23kg:
+                          a.equipaje_23kg ?? pref?.equipaje_23kg,
+                      }}
+                      onChange={value =>
+                        updateAssignment(v.empleado_id, value)
+                      }
+                    />
                   </div>
 
                   <div className="space-y-2">
