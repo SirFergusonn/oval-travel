@@ -28,3 +28,15 @@ export const adminNavigation = [
 export function canManage(role: UserRole) {
   return role === 'gestor' || role === 'administrador'
 }
+
+
+export function mobileNavigation(role: UserRole) {
+  return canManage(role)
+    ? [
+        personalNavigation[0],
+        managementNavigation[0],
+        personalNavigation[1],
+        personalNavigation[2],
+      ]
+    : personalNavigation.slice(0, 4)
+}

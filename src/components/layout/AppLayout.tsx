@@ -15,6 +15,7 @@ import {
   managementNavigation,
   adminNavigation,
   canManage,
+  mobileNavigation,
 } from '../../config/navigation'
 import { supabase } from '../../lib/supabase'
 
@@ -70,8 +71,8 @@ export function AppLayout({
   return (
     <div className="min-h-dvh">
       <header className="sticky top-0 z-40 h-[56px] bg-[#113468] text-white flex items-center gap-3 px-3 sm:px-5">
-        <button className="md:hidden p-2" type="button"
-          aria-label="Abrir menú"
+        <button className="md:hidden min-w-11 min-h-11 flex items-center justify-center rounded-xl" type="button"
+          aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
           aria-expanded={menuOpen}
           aria-controls="oval-navigation"
           onClick={() => setMenuOpen(!menuOpen)}>
@@ -88,7 +89,7 @@ export function AppLayout({
 
         <Link to="/notificaciones"
           onClick={() => setMenuOpen(false)}
-          className="relative p-2"
+          className="relative min-w-11 min-h-11 flex items-center justify-center rounded-xl"
           aria-label={'Notificaciones' + (
             unread.data ? ': ' + unread.data + ' sin leer' : ''
           )}>
@@ -101,8 +102,8 @@ export function AppLayout({
         </Link>
 
         <Link to="/perfil"
-          className="hidden sm:flex w-8 h-8 rounded-full bg-white/15 items-center justify-center font-semibold"
-          aria-label="Mi perfil">
+          className="flex w-11 h-11 rounded-full bg-white/15 items-center justify-center font-semibold shrink-0"
+          onClick={() => setMenuOpen(false)} aria-label="Mi perfil">
           {user.nombre.split(' ').slice(0, 2).map(s => s[0]).join('').toUpperCase()}
         </Link>
       </header>
@@ -171,31 +172,36 @@ export function AppLayout({
         </div>
       </aside>
 
-      <main className="md:ml-[250px] min-h-[calc(100dvh-56px)] p-4 sm:p-6 lg:p-8 pb-24 md:pb-8"
+      <main className="md:ml-[250px] min-h-[calc(100dvh-56px)] p-4 sm:p-6 lg:p-8 pb-[calc(96px+env(safe-area-inset-bottom))] md:pb-8"
         style={{ background: 'var(--canvas)' }}>
         <div className="max-w-[1440px] mx-auto">{children}</div>
       </main>
 
       <nav
         aria-label="Navegación móvil"
-        className="fixed bottom-0 left-0 right-0 z-10 md:hidden flex border-t"
+        className="ot-mobile-nav fixed bottom-0 left-0 right-0 z-10 md:hidden flex border-t"
         style={{
           background: 'var(--surface)',
           borderColor: 'var(--line)',
           paddingBottom: 'env(safe-area-inset-bottom)',
         }}>
-        {personalNavigation.slice(0, 4).map(item => (
+        {mobileNavigation(user.rol).map(item => (
           <NavLink
             key={item.path}
             to={item.path}
             end={item.path === '/'}
-            className="flex-1 min-w-0 flex flex-col items-center justify-center gap-1 py-3"
+            onClick={() => setMenuOpen(false)}
+            className="ot-mobile-tab flex-1 min-w-0 flex flex-col items-center justify-center gap-1 py-2"
             style={({ isActive }) => ({
               color: isActive ? 'var(--accent)' : 'var(--muted)',
             })}>
-            <item.icon size={20} />
-            <span className="text-[10px] text-center leading-tight">
-              {item.label === 'Nueva solicitud' ? 'Solicitar' : item.label}
+            <span className="ot-mobile-tab-icon"><item.icon size={22} /></span>
+            <span className="text-[11px] font-medium text-center leading-tight">
+              {item.path === '/solicitudes/nueva' ? 'Solicitar'
+                : item.path === '/gestion' ? 'Gestión'
+                : item.path === '/viajes' ? 'Viajes'
+                : item.path === '/perfil' ? 'Perfil'
+                : item.label}
             </span>
           </NavLink>
         ))}
