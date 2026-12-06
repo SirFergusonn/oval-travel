@@ -1,3 +1,5 @@
+import { formatFlightPreference } from '../../config/flight-time'
+import { FlightTimeSelector } from '../../components/shared/FlightTimeSelector'
 import { AirlineAutocomplete } from '../../components/shared/AirlineAutocomplete'
 import { BaggageSelector } from '../../components/shared/BaggageSelector'
 import { CityAutocomplete } from '../../components/shared/CityAutocomplete'
@@ -311,7 +313,7 @@ export function ServiceEditor({
           <span>{s.aerolinea}</span>
         )}
         {s.tipo === 'vuelo' && s.franja_horaria_preferida && (
-          <span>{s.franja_horaria_preferida}</span>
+          <span>{formatFlightPreference(s.franja_horaria_preferida)}</span>
         )}
         <span>
           {s.viajeros.length} {s.viajeros.length === 1 ? 'viajero' : 'viajeros'}
@@ -422,35 +424,13 @@ export function ServiceEditor({
             />
           </div>
 
-          <label className="block space-y-1">
-            <span>Franja horaria preferida</span>
-            <select
-              className="ot-input w-full min-h-11"
-              value={s.franja_horaria_preferida}
-              onChange={e =>
-                update('franja_horaria_preferida', e.target.value)
-              }
-            >
-              <option value="">Sin preferencia</option>
-              {[
-                'Madrugada',
-                'Mañana',
-                'Tarde',
-                'Noche',
-              ].map(value => (
-                <option key={value} value={value}>
-                  {value}
-                </option>
-              ))}
-              {s.franja_horaria_preferida &&
-                !['Madrugada', 'Mañana', 'Tarde', 'Noche']
-                  .includes(s.franja_horaria_preferida) && (
-                <option value={s.franja_horaria_preferida}>
-                  {s.franja_horaria_preferida}
-                </option>
-              )}
-            </select>
-          </label>
+          <FlightTimeSelector
+            key={s.id}
+            value={s.franja_horaria_preferida}
+            onChange={value =>
+              update('franja_horaria_preferida', value)
+            }
+          />
         </>
       )}
 

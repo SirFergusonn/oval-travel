@@ -1,3 +1,4 @@
+import { formatFlightPreference } from '../../config/flight-time'
 import { FlightRoute } from '../../components/shared/FlightRoute'
 import { useState } from 'react'
 import {
@@ -213,7 +214,7 @@ export function RequestReview({
                         ` — ${formatDate(s.fecha_fin)}`}
                       {s.tipo === 'vuelo' &&
                         s.franja_horaria_preferida &&
-                        ` · ${s.franja_horaria_preferida}`}
+                        ` · ${formatFlightPreference(s.franja_horaria_preferida)}`}
                     </div>
                   </div>
                 </div>
@@ -308,7 +309,7 @@ export function RequestReview({
 
                     {s.tipo === 'vuelo' &&
                       s.franja_horaria_preferida && (
-                        <> · {s.franja_horaria_preferida}</>
+                        <> · {formatFlightPreference(s.franja_horaria_preferida)}</>
                       )}
 
                     {s.tipo === 'traslado' && s.hora_inicio && (

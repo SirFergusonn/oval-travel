@@ -1,3 +1,4 @@
+import { formatFlightPreference } from '../../config/flight-time'
 import { FlightRoute } from '../../components/shared/FlightRoute'
 import { Plane, Hotel, Car } from 'lucide-react'
 import { formatDate } from '../../lib/utils'
@@ -116,8 +117,8 @@ export function TripServiceCard({
               value={text(s.hora_fin)}
             />
             <Detail
-              label="Franja preferida"
-              value={text(s.franja_horaria_preferida)}
+              label="Horario preferido"
+              value={formatFlightPreference(text(s.franja_horaria_preferida))}
             />
           </>
         )}
