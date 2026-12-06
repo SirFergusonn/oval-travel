@@ -1,3 +1,4 @@
+import { ProfilePage } from './features/perfil/ProfilePage'
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { useAuth } from './features/auth/useAuth'
@@ -110,6 +111,11 @@ function App() {
         />
 
         <Route
+          path="/perfil"
+          element={<ProfilePage user={user} />}
+        />
+
+        <Route
           path="/viajes/:id"
           element={<TripDetailPage user={user} />}
         />
@@ -118,7 +124,8 @@ function App() {
           item.path !== '/' &&
           item.path !== '/notificaciones' &&
           item.path !== '/solicitudes/nueva' &&
-          item.path !== '/viajes'
+          item.path !== '/viajes' &&
+          item.path !== '/perfil'
         ).map(item => (
           <Route key={item.path} path={item.path}
             element={<ModulePending title={item.label} />} />

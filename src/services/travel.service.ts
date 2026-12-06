@@ -106,6 +106,18 @@ export const travelService = {
     return data
   },
 
+  async guardarBorradorCompleto(
+    args: Functions['guardar_borrador_con_movilidad']['Args'],
+  ) {
+    const { data, error } = await supabase.rpc(
+      'guardar_borrador_con_movilidad',
+      args,
+    )
+
+    if (error) throw error
+    return data
+  },
+
   async guardarDatos(
     args: Functions['guardar_datos_borrador']['Args'],
   ) {
@@ -144,10 +156,10 @@ export const travelService = {
   },
 
   async editarPendiente(
-    args: Functions['editar_solicitud_pendiente']['Args'],
+    args: Functions['editar_pendiente_con_movilidad']['Args'],
   ) {
     const { data, error } = await supabase.rpc(
-      'editar_solicitud_pendiente',
+      'editar_pendiente_con_movilidad',
       args,
     )
     if (error) throw error

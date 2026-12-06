@@ -50,7 +50,13 @@ export interface Servicio {
   viajeros: Asignacion[]
 }
 
+export type ModalidadMovilidad =
+  | 'autogestionada'
+  | 'conductor'
+  | 'mixta'
+
 export interface SolicitudForm {
+  modalidad_movilidad?: ModalidadMovilidad | null
   proyecto_id: string
   tipo_itinerario: TipoItinerario
   comentarios: string

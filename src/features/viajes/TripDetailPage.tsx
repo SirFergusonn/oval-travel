@@ -418,11 +418,44 @@ export function TripDetailPage({
                     </div>
                   )}
 
-                  {text(r.asiento_asignado) && (
-                    <div>
-                      Asiento: {text(r.asiento_asignado)}
-                    </div>
-                  )}
+                  {records(r.servicios).map((item, index) => {
+                    const service = services.find(
+                      candidate =>
+                        candidate.id === item.servicio_id,
+                    )
+
+                    return (
+                      <div
+                        key={`${text(item.servicio_id)}-${index}`}
+                        className="rounded-lg p-3 space-y-1"
+                        style={{ background: 'var(--sunk)' }}
+                      >
+                        <div className="font-medium capitalize">
+                          {text(service?.tipo ?? item.tipo, 'Servicio')}
+                        </div>
+
+                        {text(service?.ciudad_origen) && (
+                          <div className="text-sm">
+                            {text(service?.ciudad_origen)}
+                            {' → '}
+                            {text(service?.ciudad_destino)}
+                          </div>
+                        )}
+
+                        {text(item.asiento_asignado) && (
+                          <div>
+                            Asiento: {text(item.asiento_asignado)}
+                          </div>
+                        )}
+
+                        {text(item.instrucciones) && (
+                          <p className="whitespace-pre-wrap">
+                            {text(item.instrucciones)}
+                          </p>
+                        )}
+                      </div>
+                    )
+                  })}
 
                   {text(r.instrucciones) && (
                     <p>{text(r.instrucciones)}</p>

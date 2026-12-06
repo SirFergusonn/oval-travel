@@ -39,6 +39,14 @@ export function AppLayout({
   })
 
   async function logout() {
+    const allowed = window.dispatchEvent(
+      new Event('oval-travel:before-logout', {
+        cancelable: true,
+      }),
+    )
+
+    if (!allowed) return
+
     setLeaving(true)
     try {
       await authService.logout()

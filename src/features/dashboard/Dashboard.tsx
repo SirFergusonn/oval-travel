@@ -1,136 +1,370 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
-import { Plus, Plane, ArrowRight } from 'lucide-react'
-import { Card } from '../../components/ui/Card'
-import { Button } from '../../components/ui/Button'
+import {
+  Plane, Plus, Clock, FileText,
+  ArrowRight, CalendarDays, Briefcase,
+  ClipboardList, AlertCircle,
+} from 'lucide-react'
 import { supabase } from '../../lib/supabase'
-import type { CorporateUser } from '../auth/auth.types'
+import { travelService } from '../../services/travel.service'
+import { formatDate } from '../../lib/utils'
 import { canManage } from '../../config/navigation'
+import { StatusBadge } from '../../components/ui/StatusBadge'
+import { QueryError } from '../../components/ui/QueryError'
+import { record } from '../viajes/trip-detail'
+import type { CorporateUser } from '../auth/auth.types'
+import type { Viaje } from '../../services/travel.service'
+import type { LucideIcon } from 'lucide-react'
 
-export function Dashboard({ user }: { user: CorporateUser }) {
+async function listAllTrips(
+  estado: Viaje['estado'],
+) {
+  const trips: Viaje[] = []
+  const pageSize = 100
+  let offset = 0
+
+  while (true) {
+    const page = await travelService.listarViajes(
+      '', estado, pageSize, offset,
+    )
+
+    trips.push(...page)
+
+    if (page.length < pageSize) break
+
+    offset += page.length
+  }
+
+  return trips
+}
+
+function Metric({
+  label,
+  value,
+  icon: Icon,
+  to,
+}: {
+  label: string
+  value: unknown
+  icon: LucideIcon
+  to: string
+}) {
+  return (
+    <Link
+      to={to}
+      className="ot-card block hover:border-[var(--accent)] transition-colors"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="ot-muted text-xs">{label}</span>
+        <Icon size={18} style={{ color: 'var(--accent)' }} />
+      </div>
+
+      <div className="text-3xl font-semibold mt-3 tabular-nums">
+        {typeof value === 'number' ? value : '—'}
+      </div>
+    </Link>
+  )
+}
+
+function TripRow({
+  trip,
+  draft = false,
+}: {
+  trip: Viaje
+  draft?: boolean
+}) {
+  return (
+    <Link
+      to={draft
+        ? `/solicitudes/${trip.solicitud_id}/editar`
+        : `/viajes/${trip.solicitud_id}`
+      }
+      className="flex items-center gap-3 py-4 border-b last:border-b-0"
+      style={{ borderColor: 'var(--line)' }}
+    >
+      <div
+        className="p-3 rounded-lg shrink-0"
+        style={{
+          background: 'var(--accent-soft)',
+          color: 'var(--accent)',
+        }}
+      >
+        {draft ? <FileText size={20} /> : <Plane size={20} />}
+      </div>
+
+      <div className="flex-1 min-w-0 space-y-1">
+        <div className="font-semibold">
+          {trip.ciudad_origen && trip.ciudad_destino
+            ? `${trip.ciudad_origen} → ${trip.ciudad_destino}`
+            : 'Itinerario por definir'}
+        </div>
+
+        <div className="ot-muted text-xs truncate">
+          {trip.codigo_proyecto} · {trip.nombre_proyecto}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <StatusBadge estado={trip.estado} />
+          {trip.primera_fecha && (
+            <span className="ot-muted text-xs">
+              {formatDate(trip.primera_fecha)}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <ArrowRight size={17} className="ot-muted shrink-0" />
+    </Link>
+  )
+}
+
+export function Dashboard({
+  user,
+}: {
+  user: CorporateUser
+}) {
+  const management = canManage(user.rol)
+
   const personal = useQuery({
     queryKey: ['dashboard-personal', user.usuario_id],
-    queryFn: async () => {
-      const { data, error } = await supabase.rpc('resumen_mis_viajes')
-      if (error) throw error
-      return data
-    },
+    queryFn: () => travelService.resumen(),
   })
 
   const admin = useQuery({
     queryKey: ['dashboard-admin', user.usuario_id],
-    enabled: canManage(user.rol),
+    enabled: management,
     queryFn: async () => {
-      const { data, error } = await supabase.rpc('resumen_operativo_admin')
+      const { data, error } = await supabase.rpc(
+        'resumen_operativo_admin',
+      )
       if (error) throw error
       return data
     },
   })
 
-  function metric(data: unknown, key: string) {
-    if (!data || typeof data !== 'object' || Array.isArray(data)) return '—'
-    const value = (data as Record<string, unknown>)[key]
-    return typeof value === 'number' ? value : '—'
-  }
+  const drafts = useQuery({
+    queryKey: ['my-trips', user.usuario_id, 'dashboard-drafts'],
+    queryFn: () =>
+      travelService.listarViajes('', 'borrador', 5, 0),
+  })
 
-  const personalMetrics = [
-    { label: 'Próximos viajes', key: 'viajes_proximos' },
-    { label: 'Pendientes', key: 'pendientes' },
-    { label: 'En gestión', key: 'en_gestion' },
-    { label: 'Borradores', key: 'borradores' },
-  ]
+  const active = useQuery({
+    queryKey: ['my-trips', user.usuario_id, 'dashboard-active'],
+    queryFn: async () => {
+      const [pending, managing] = await Promise.all([
+        travelService.listarViajes('', 'pendiente', 5, 0),
+        travelService.listarViajes('', 'en_gestion', 5, 0),
+      ])
 
-  const adminMetrics = [
-    { label: 'Pendientes', key: 'pendientes' },
-    { label: 'En gestión', key: 'en_gestion' },
-    { label: 'Sin asignar', key: 'sin_asignar' },
-    { label: 'Requieren atención', key: 'requieren_atencion' },
-  ]
+      return [...pending, ...managing].sort(
+        (a, b) => b.updated_at.localeCompare(a.updated_at),
+      )
+    },
+  })
+
+  const confirmed = useQuery({
+    queryKey: ['my-trips', user.usuario_id, 'dashboard-confirmed'],
+    queryFn: () => listAllTrips('confirmada'),
+  })
+
+  const today = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Bogota',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date())
+
+  const upcoming = (confirmed.data ?? [])
+    .filter(v => v.ultima_fecha && v.ultima_fecha >= today)
+    .sort((a, b) =>
+      (a.primera_fecha ?? '').localeCompare(
+        b.primera_fecha ?? '',
+      ),
+    )
+    .slice(0, 3)
+
+  const activeTrips = (active.data ?? [])
+    .filter(v =>
+      v.estado === 'pendiente' ||
+      v.estado === 'en_gestion',
+    )
+    .slice(0, 5)
+
+  const p = record(personal.data)
+  const a = record(admin.data)
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="ot-kicker mb-2">Espacio de trabajo / Inicio</div>
-          <h1>Hola, {user.nombre.split(' ')[0]}</h1>
+          <div className="ot-kicker">Oval Travel</div>
+          <h1 className="mt-2">
+            Hola, {user.nombre.split(' ')[0]}
+          </h1>
           <p className="ot-muted mt-1">
-            Gestiona tus desplazamientos corporativos.
+            Gestiona tus viajes corporativos desde un solo lugar.
           </p>
         </div>
 
-        <Link to="/solicitudes/nueva" className="ot-btn primary">
-          <Plus size={17} /> Nueva solicitud
+        <Link
+          to="/solicitudes/nueva"
+          className="ot-btn primary"
+        >
+          <Plus size={18} />
+          Nueva solicitud
         </Link>
       </header>
 
-      {canManage(user.rol) && (
-        <section className="flex flex-col gap-3">
-          <div className="flex items-center justify-between gap-2">
+      {management && (
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
             <h2>Gestión operativa</h2>
-            <Link to="/gestion" className="ot-link flex items-center gap-2 text-sm">
-              Bandeja <ArrowRight size={15} />
+            <Link to="/gestion" className="ot-link text-sm">
+              Ir a la bandeja
             </Link>
           </div>
 
-          {admin.isError && (
-            <div className="ot-error flex flex-wrap items-center gap-3">
-              No fue posible consultar el resumen operativo.
-              <Button onClick={() => void admin.refetch()}>Reintentar</Button>
+          {admin.isError ? (
+            <QueryError retry={() => void admin.refetch()} />
+          ) : (
+            <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
+              <Metric label="Pendientes"
+                value={a.pendientes}
+                icon={ClipboardList} to="/gestion" />
+              <Metric label="En gestión"
+                value={a.en_gestion}
+                icon={Briefcase} to="/gestion" />
+              <Metric label="Sin asignar"
+                value={a.sin_asignar}
+                icon={Clock} to="/gestion" />
+              <Metric label="Requieren atención"
+                value={a.requieren_atencion}
+                icon={AlertCircle} to="/gestion" />
             </div>
           )}
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {adminMetrics.map(item => (
-              <Card key={item.key}>
-                <div className="ot-muted text-xs mb-2">{item.label}</div>
-                <div className="text-3xl font-bold" style={{ fontFamily: 'Georgia' }}>
-                  {admin.isPending || admin.isError ? '—' : metric(admin.data, item.key)}
-                </div>
-              </Card>
-            ))}
-          </div>
         </section>
       )}
 
-      <section className="flex flex-col gap-3">
-        <h2>Mis viajes</h2>
+      <section className="space-y-3">
+        <h2>Resumen personal</h2>
 
-        {personal.isError && (
-          <div className="ot-error flex flex-wrap items-center gap-3">
-            No fue posible consultar tus viajes.
-            <Button onClick={() => void personal.refetch()}>Reintentar</Button>
+        {personal.isError ? (
+          <QueryError retry={() => void personal.refetch()} />
+        ) : (
+          <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
+            <Metric label="Próximos viajes"
+              value={p.viajes_proximos}
+              icon={Plane} to="/viajes" />
+            <Metric label="Pendientes"
+              value={p.pendientes}
+              icon={Clock} to="/viajes" />
+            <Metric label="En gestión"
+              value={p.en_gestion}
+              icon={Briefcase} to="/viajes" />
+            <Metric label="Borradores"
+              value={p.borradores}
+              icon={FileText} to="/viajes" />
           </div>
         )}
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          {personalMetrics.map(item => (
-            <Card key={item.key}>
-              <div className="ot-muted text-xs mb-2">{item.label}</div>
-              <div className="text-3xl font-bold" style={{ fontFamily: 'Georgia' }}>
-                {personal.isPending || personal.isError ? '—' : metric(personal.data, item.key)}
-              </div>
-            </Card>
-          ))}
-        </div>
       </section>
 
-      <Card>
-        <div className="flex items-start gap-4">
-          <div className="p-3 rounded-lg"
-            style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
-            <Plane size={24} />
+      <div className="grid lg:grid-cols-[1.2fr_1fr] gap-5">
+        <section className="ot-card space-y-3">
+          <div className="flex items-center gap-2">
+            <CalendarDays size={20} />
+            <h2>Próximos viajes</h2>
           </div>
-          <div className="flex-1">
-            <h3>Tu movilidad corporativa</h3>
-            <p className="ot-muted mt-1 mb-4">
-              Consulta tus solicitudes y los itinerarios de tus viajes.
-            </p>
-            <Link to="/viajes" className="ot-link inline-flex items-center gap-2">
-              Ir a mis viajes <ArrowRight size={15} />
-            </Link>
+
+          {confirmed.isPending && (
+            <p className="ot-muted">Cargando viajes...</p>
+          )}
+
+          {confirmed.isError && (
+            <QueryError retry={() => void confirmed.refetch()} />
+          )}
+
+          {confirmed.isSuccess && upcoming.length === 0 && (
+            <div className="py-8 text-center">
+              <Plane size={32} className="mx-auto ot-muted mb-3" />
+              <p>No hay próximos viajes confirmados.</p>
+              <p className="ot-muted text-xs mt-2">
+                Tus itinerarios confirmados aparecerán aquí.
+              </p>
+            </div>
+          )}
+
+          {upcoming.map(trip => (
+            <TripRow key={trip.solicitud_id} trip={trip} />
+          ))}
+
+          <Link to="/viajes" className="ot-link text-sm">
+            Ver todos mis viajes
+          </Link>
+        </section>
+
+        <section className="ot-card space-y-3">
+          <div className="flex items-center gap-2">
+            <FileText size={20} />
+            <h2>Continuar borradores</h2>
           </div>
-        </div>
-      </Card>
+
+          {drafts.isPending && (
+            <p className="ot-muted">Cargando borradores...</p>
+          )}
+
+          {drafts.isError && (
+            <QueryError retry={() => void drafts.refetch()} />
+          )}
+
+          {drafts.isSuccess && drafts.data.length === 0 && (
+            <div className="py-8 text-center">
+              <FileText size={32} className="mx-auto ot-muted mb-3" />
+              <p>No tienes borradores pendientes.</p>
+              <Link
+                to="/solicitudes/nueva"
+                className="ot-link text-sm inline-block mt-3"
+              >
+                Crear solicitud
+              </Link>
+            </div>
+          )}
+
+          {(drafts.data ?? []).map(trip => (
+            <TripRow
+              key={trip.solicitud_id}
+              trip={trip}
+              draft
+            />
+          ))}
+        </section>
+      </div>
+
+      <section className="ot-card space-y-3">
+        <h2>Solicitudes activas</h2>
+
+        {active.isPending && (
+          <p className="ot-muted">Cargando solicitudes...</p>
+        )}
+
+        {active.isError && (
+          <QueryError retry={() => void active.refetch()} />
+        )}
+
+        {active.isSuccess && activeTrips.length === 0 && (
+          <p className="ot-muted py-4">
+            No hay solicitudes pendientes o en gestión
+            en los registros recientes.
+          </p>
+        )}
+
+        {activeTrips.map(trip => (
+          <TripRow key={trip.solicitud_id} trip={trip} />
+        ))}
+
+        <Link to="/viajes" className="ot-link text-sm">
+          Consultar historial
+        </Link>
+      </section>
     </div>
   )
 }

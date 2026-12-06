@@ -117,6 +117,17 @@ export function restoreRequest(
       proyecto_id: text(project.id),
       tipo_itinerario: tipo ?? 'solo_ida',
       comentarios: text(d.comentarios),
+      modalidad_movilidad:
+        d.modalidad_movilidad === 'autogestionada' ||
+        d.modalidad_movilidad === 'conductor' ||
+        d.modalidad_movilidad === 'mixta'
+          ? d.modalidad_movilidad
+          : services.some(s =>
+              s.tipo === 'traslado' &&
+              s.tipo_transporte === 'transporte_autorizado'
+            )
+            ? 'conductor'
+            : null,
       viajeros: travelers,
       servicios: services,
     },

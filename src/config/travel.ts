@@ -54,8 +54,8 @@ export const TIPOS_ITINERARIO: {
 export const ETAPAS_SOLICITUD = [
   'Datos generales',
   'Vuelos',
-  'Hoteles',
-  'Traslados',
+  'Alojamiento',
+  'Movilidad',
   'Revisión',
 ] as const
 

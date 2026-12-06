@@ -1536,6 +1536,44 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      editar_pendiente_con_movilidad: {
+        Args: {
+          p_modalidad_movilidad: string | null
+          p_comentarios: string
+          p_proyecto_id: string
+          p_servicios: Json
+          p_solicitud_id: string
+          p_tipo_itinerario: Database["public"]["Enums"]["tipo_itinerario"]
+          p_version: number
+          p_viajeros: Json
+        }
+        Returns: {
+          cancelada_at: string | null
+          clave_creacion: string | null
+          comentarios: string | null
+          confirmada_at: string | null
+          consecutivo: number
+          created_at: string
+          duplicada_de: string | null
+          enviada_at: string | null
+          estado: Database["public"]["Enums"]["estado_solicitud"]
+          gestion_iniciada_at: string | null
+          gestor_id: string | null
+          id: string
+          motivo_cancelacion: string | null
+          proyecto_id: string | null
+          solicitante_id: string
+          tipo_itinerario: Database["public"]["Enums"]["tipo_itinerario"] | null
+          updated_at: string
+          version: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "solicitudes"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       enviar_solicitud: {
         Args: { p_solicitud_id: string; p_version: number }
         Returns: {
@@ -1580,6 +1618,81 @@ export type Database = {
           mes: string
           penalidades_cop: number
         }[]
+      }
+      guardar_borrador_completo: {
+        Args: {
+          p_comentarios: string
+          p_proyecto_id: string
+          p_servicios: Json
+          p_solicitud_id: string
+          p_tipo_itinerario: Database["public"]["Enums"]["tipo_itinerario"]
+          p_version: number
+          p_viajeros: Json
+        }
+        Returns: {
+          cancelada_at: string | null
+          clave_creacion: string | null
+          comentarios: string | null
+          confirmada_at: string | null
+          consecutivo: number
+          created_at: string
+          duplicada_de: string | null
+          enviada_at: string | null
+          estado: Database["public"]["Enums"]["estado_solicitud"]
+          gestion_iniciada_at: string | null
+          gestor_id: string | null
+          id: string
+          motivo_cancelacion: string | null
+          proyecto_id: string | null
+          solicitante_id: string
+          tipo_itinerario: Database["public"]["Enums"]["tipo_itinerario"] | null
+          updated_at: string
+          version: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "solicitudes"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      guardar_borrador_con_movilidad: {
+        Args: {
+          p_modalidad_movilidad: string | null
+          p_comentarios: string
+          p_proyecto_id: string
+          p_servicios: Json
+          p_solicitud_id: string
+          p_tipo_itinerario: Database["public"]["Enums"]["tipo_itinerario"]
+          p_version: number
+          p_viajeros: Json
+        }
+        Returns: {
+          cancelada_at: string | null
+          clave_creacion: string | null
+          comentarios: string | null
+          confirmada_at: string | null
+          consecutivo: number
+          created_at: string
+          duplicada_de: string | null
+          enviada_at: string | null
+          estado: Database["public"]["Enums"]["estado_solicitud"]
+          gestion_iniciada_at: string | null
+          gestor_id: string | null
+          id: string
+          motivo_cancelacion: string | null
+          proyecto_id: string | null
+          solicitante_id: string
+          tipo_itinerario: Database["public"]["Enums"]["tipo_itinerario"] | null
+          updated_at: string
+          version: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "solicitudes"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       guardar_datos_borrador: {
         Args: {
