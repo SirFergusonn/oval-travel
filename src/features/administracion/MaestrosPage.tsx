@@ -77,18 +77,6 @@ export function MaestrosPage({ usuarios = false }: {
     },
   })
 
-  const alerts = useQuery({
-    queryKey: ['gestion', 'alertas-documentales'],
-    enabled: !usuarios,
-    queryFn: async () => {
-      const { data, error } = await supabase.rpc(
-        'listar_alertas_documentales',
-        { p_limite: 30, p_offset: 0 }
-      )
-      if (error) throw error
-      return data ?? []
-    },
-  })
 
   const rows = collaborators.data ?? []
   const total = rows[0]?.total_resultados ?? 0
@@ -203,35 +191,7 @@ export function MaestrosPage({ usuarios = false }: {
         </p>
       </header>
 
-      {!usuarios && (
-        <details className="ot-card p-5">
-          <summary className="cursor-pointer font-semibold">
-            Alertas documentales
-          </summary>
-          <div className="space-y-3 mt-4">
-            {alerts.isError && (
-              <p className="ot-error">{errorText(alerts.error)}</p>
-            )}
-            {alerts.isSuccess && !alerts.data.length && (
-              <p className="ot-muted text-sm">No hay alertas.</p>
-            )}
-            {(alerts.data ?? []).map(a => (
-              <div key={a.documento_id}
-                className="flex justify-between gap-3 text-sm">
-                <div>
-                  <p>{a.nombre}</p>
-                  <p className="ot-muted text-xs">
-                    {a.tipo} · {a.fecha_vencimiento}
-                  </p>
-                </div>
-                <span style={{ color: 'var(--warn)' }}>
-                  {a.estado}
-                </span>
-              </div>
-            ))}
-          </div>
-        </details>
-      )}
+
 
       <section className="ot-card p-4">
         <input

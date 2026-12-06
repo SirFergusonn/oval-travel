@@ -4,7 +4,7 @@ import { FileText, Upload, ExternalLink, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { supabase } from '../../lib/supabase'
 
-type Movimiento = 'devolucion' | 'penalidad' | 'ajuste'
+type Movimiento = 'devolucion' | 'penalidad'
 
 function errorText(error: unknown) {
   if (error && typeof error === 'object' && 'message' in error) {
@@ -165,9 +165,9 @@ export function ReservaOperaciones({
     }
 
     const value =
-      movement === 'devolucion' ? -Math.abs(numeric) :
-      movement === 'penalidad' ? Math.abs(numeric) :
-      numeric
+      movement === 'devolucion'
+        ? -Math.abs(numeric)
+        : Math.abs(numeric)
 
     setBusy(true)
 
@@ -296,7 +296,7 @@ export function ReservaOperaciones({
       >
         {showMovement
           ? 'Cerrar movimiento financiero'
-          : 'Registrar devolución, penalidad o ajuste'}
+          : 'Registrar devolución o penalidad'}
       </button>
 
       {showMovement && (
@@ -312,7 +312,6 @@ export function ReservaOperaciones({
             >
               <option value="devolucion">Devolución</option>
               <option value="penalidad">Penalidad</option>
-              <option value="ajuste">Ajuste</option>
             </select>
           </label>
 
@@ -342,9 +341,7 @@ export function ReservaOperaciones({
           <p className="ot-muted text-xs">
             {movement === 'devolucion'
               ? 'La devolución disminuye el costo neto.'
-              : movement === 'penalidad'
-                ? 'La penalidad aumenta el costo neto.'
-                : 'Usa un valor positivo o negativo según el ajuste.'}
+              : 'La penalidad aumenta el costo neto.'}
           </p>
 
           <label className="block text-sm space-y-1">

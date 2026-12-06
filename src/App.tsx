@@ -9,12 +9,7 @@ import { AppLayout } from './components/layout/AppLayout'
 import { LoadingScreen } from './components/shared/LoadingScreen'
 import { Card } from './components/ui/Card'
 import { Button } from './components/ui/Button'
-import {
-  personalNavigation,
-  managementNavigation,
-  adminNavigation,
-  canManage,
-} from './config/navigation'
+import { canManage } from './config/navigation'
 
 const MaestrosPage = lazy(() => import('./features/administracion/MaestrosPage').then(m => ({ default: m.MaestrosPage })))
 const ImportacionesPage = lazy(() => import('./features/administracion/ImportacionesPage').then(m => ({ default: m.ImportacionesPage })))
@@ -29,21 +24,6 @@ const NewRequestPage = lazy(() => import('./features/solicitudes/NewRequestPage'
 const EditRequestPage = lazy(() => import('./features/solicitudes/EditRequestPage').then(m => ({ default: m.EditRequestPage })))
 const MyTripsPage = lazy(() => import('./features/viajes/MyTripsPage').then(m => ({ default: m.MyTripsPage })))
 const TripDetailPage = lazy(() => import('./features/viajes/TripDetailPage').then(m => ({ default: m.TripDetailPage })))
-
-function ModulePending({ title }: { title: string }) {
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="ot-kicker">Oval Travel</div>
-      <h1>{title}</h1>
-      <Card>
-        <h3>Módulo en construcción</h3>
-        <p className="ot-muted mt-2">
-          Esta funcionalidad se habilitará en el siguiente bloque de desarrollo.
-        </p>
-      </Card>
-    </div>
-  )
-}
 
 function App() {
   const auth = useAuth()
@@ -129,16 +109,6 @@ function App() {
           element={<TripDetailPage user={user} />}
         />
 
-        {personalNavigation.filter(item =>
-          item.path !== '/' &&
-          item.path !== '/notificaciones' &&
-          item.path !== '/solicitudes/nueva' &&
-          item.path !== '/viajes' &&
-          item.path !== '/perfil'
-        ).map(item => (
-          <Route key={item.path} path={item.path}
-            element={<ModulePending title={item.label} />} />
-        ))}
 
         <Route
           path="/gestion"
@@ -168,14 +138,6 @@ function App() {
             : <Navigate to="/" replace />}
         />
 
-        {managementNavigation.filter(
-          item => !['/gestion', '/calendario', '/costos', '/colaboradores'].includes(item.path)
-        ).map(item => (
-          <Route key={item.path} path={item.path}
-            element={canManage(user.rol)
-              ? <ModulePending title={item.label} />
-              : <Navigate to="/" replace />} />
-        ))}
 
         <Route
           path="/colaboradores"
@@ -198,14 +160,6 @@ function App() {
             : <Navigate to="/" replace />}
         />
 
-        {adminNavigation.filter(
-          item => !['/usuarios', '/importaciones'].includes(item.path)
-        ).map(item => (
-          <Route key={item.path} path={item.path}
-            element={user.rol === 'administrador'
-              ? <ModulePending title={item.label} />
-              : <Navigate to="/" replace />} />
-        ))}
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

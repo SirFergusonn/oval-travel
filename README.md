@@ -1,75 +1,85 @@
-# React + TypeScript + Vite
+# Oval Travel
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación interna para la gestión de viajes corporativos
+de Oval Consultoría.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Consultores
 
-## React Compiler
+- Solicitudes de viajes individuales y grupales.
+- Viajes de ida, ida y regreso y multidestino.
+- Itinerarios diferenciados por viajero.
+- Vuelos, alojamiento y movilidad.
+- Borradores, edición y duplicación de solicitudes.
+- Consulta de viajes y reservas.
+- Preferencias de viaje y programas de viajero frecuente.
+- Notificaciones operativas.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Gestores
 
-## Expanding the ESLint configuration
+- Bandeja de solicitudes.
+- Asignación de responsables.
+- Gestión de itinerarios y reservas.
+- Comprobantes de reserva.
+- Modificaciones y cancelaciones.
+- Calendario de viajes.
+- Costos por proyecto.
+- Devoluciones y penalidades.
+- Consulta de colaboradores y documentos de viaje.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Administradores
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Importación de colaboradores y proyectos.
+- Gestión de usuarios, roles y cuentas.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Arquitectura
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Frontend: React, TypeScript y Vite.
+- Estilos: Tailwind CSS.
+- Consultas: TanStack React Query.
+- Backend: Supabase y PostgreSQL.
+- Autenticación: Supabase Auth.
+- Almacenamiento: Supabase Storage.
+- Despliegue previsto: Vercel.
 
-```
+## Desarrollo local
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Instalar dependencias:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+    npm ci
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Iniciar aplicación:
 
-```
+    npm run dev
+
+Validar código:
+
+    npm run lint
+
+Compilar para producción:
+
+    npm run build
+
+## Configuración
+
+Configurar las variables de entorno requeridas
+por src/lib/supabase.ts.
+
+No almacenar credenciales privadas, bases de
+colaboradores ni claves administrativas en Git.
+
+## Seguridad
+
+Los permisos efectivos deben aplicarse en Supabase.
+La navegación del frontend no sustituye las políticas
+de seguridad ni las validaciones del backend.
+
+Las migraciones históricas y pruebas SQL se conservan.
+
+## Mantenimiento
+
+Priorizar simplicidad, estabilidad y facilidad de uso.
+
+No incorporar dependencias ni funcionalidades que
+no respondan a una necesidad operativa de Oval.

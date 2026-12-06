@@ -209,7 +209,7 @@ export function ImportacionesPage() {
           <h2 className="font-semibold">Seleccionar archivo CSV</h2>
           <p className="ot-muted text-sm">
             Utiliza encabezados compatibles con el maestro de {tipo}.
-            Puedes exportar el archivo desde Excel.
+            Selecciona el archivo actualizado.
           </p>
           <input key={tipo}
             type="file" accept=".csv,text/csv"
@@ -297,13 +297,13 @@ export function ImportacionesPage() {
               style={{ background: 'var(--accent)' }}
               disabled={busy || !fingerprint}
               onClick={() => void apply()}>
-              Aplicar importación
+              Confirmar actualización
             </button>
 
             {!fingerprint && (
               <p className="ot-muted text-xs">
-                El backend no ha entregado una huella de validación.
-                No se puede aplicar la importación.
+                El archivo todavía no está listo para actualizarse.
+                Revisa el resultado de la validación.
               </p>
             )}
           </div>
