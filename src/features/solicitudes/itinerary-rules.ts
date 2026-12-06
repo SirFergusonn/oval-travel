@@ -1,3 +1,4 @@
+import { createId } from '../../lib/utils'
 import { nuevoServicio } from './solicitud.types'
 import type { SolicitudForm, Servicio } from './solicitud.types'
 import { suggestedRooms } from './room-rules'
@@ -279,7 +280,7 @@ export function splitServiceByTraveler(f: SolicitudForm, serviceId: string, trav
 
   const variant = {
     ...source,
-    id: crypto.randomUUID(),
+    id: createId(),
     viajeros: [{ ...assignment }],
   }
 

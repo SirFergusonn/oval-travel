@@ -1,3 +1,4 @@
+import { createId } from '../../lib/utils'
 import type { TipoItinerario } from '../../services/travel.service'
 
 export type TipoServicio = 'vuelo' | 'hotel' | 'traslado'
@@ -69,7 +70,7 @@ export function nuevoServicio(
   viajeros: Viajero[],
 ): Servicio {
   return {
-    id: crypto.randomUUID(),
+    id: createId(),
     tipo,
     ciudad_origen: '',
     ciudad_destino: '',

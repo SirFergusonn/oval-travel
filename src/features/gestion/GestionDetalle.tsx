@@ -1,3 +1,4 @@
+import { createId } from '../../lib/utils'
 import { errorMessage as message } from '../viajes/trip-detail'
 import { ReservaOperaciones } from './ReservaOperaciones'
 import { useState } from 'react'
@@ -352,7 +353,7 @@ export function GestionDetalle() {
     setCorporate(false)
     setInstructions('')
     setSeats({})
-    setRegistrationKey(crypto.randomUUID())
+    setRegistrationKey(createId())
   }
 
   async function saveReservation() {

@@ -1,3 +1,4 @@
+import { createId } from '../../lib/utils'
 import { errorMessage as message } from '../viajes/trip-detail'
 import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
@@ -100,7 +101,7 @@ export function ImportacionesPage() {
       const parsed = parseCSV(await file.text())
       setRecords(parsed)
       setFilename(file.name)
-      setKey(crypto.randomUUID())
+      setKey(createId())
     } catch (error) {
       toast.error(message(error))
     }

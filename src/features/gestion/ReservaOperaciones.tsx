@@ -1,3 +1,4 @@
+import { createId } from '../../lib/utils'
 import { errorMessage as errorText } from '../viajes/trip-detail'
 import { useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
@@ -284,7 +285,7 @@ export function ReservaOperaciones({
         className="ot-link text-sm"
         disabled={busy}
         onClick={() => {
-          if (!showMovement) setMovementKey(crypto.randomUUID())
+          if (!showMovement) setMovementKey(createId())
           setShowMovement(!showMovement)
         }}
       >

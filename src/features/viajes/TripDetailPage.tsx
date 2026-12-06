@@ -1,3 +1,4 @@
+import { createId } from '../../lib/utils'
 import { useRef, useState } from 'react'
 import {
   useQuery,
@@ -39,7 +40,7 @@ export function TripDetailPage({
   const navigate = useNavigate()
   const queryClient = useQueryClient()
 
-  const duplicateKey = useRef(crypto.randomUUID())
+  const duplicateKey = useRef(createId())
 
   const [cancelOpen, setCancelOpen] = useState(false)
   const [duplicateOpen, setDuplicateOpen] = useState(false)
@@ -104,7 +105,7 @@ export function TripDetailPage({
 
       await refresh()
       setDuplicateOpen(false)
-      duplicateKey.current = crypto.randomUUID()
+      duplicateKey.current = createId()
 
       toast.success('Se creó una copia como borrador.')
       navigate(`/solicitudes/${result.id}/editar`)

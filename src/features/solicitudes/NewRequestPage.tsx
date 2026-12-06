@@ -1,3 +1,4 @@
+import { createId } from '../../lib/utils'
 import {
   prepareFlights,
   validateStep,
@@ -42,7 +43,7 @@ export function NewRequestPage({
 }) {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
-  const creationKey = useRef(crypto.randomUUID())
+  const creationKey = useRef(createId())
   const lock = useRef(false)
   const draft = useRef<{ id: string; version: number } | null>(
     initialRequest
