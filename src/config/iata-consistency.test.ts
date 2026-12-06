@@ -39,3 +39,39 @@ describe('Consistencia entre buscador e itinerarios', () => {
     expect(cityIata(city)).toBe('')
   })
 })
+
+
+describe('Ciudades y países', () => {
+  it.each([
+    ['London', 'Canadá', 'YXU'],
+    ['London', 'Reino Unido', 'LON'],
+    ['París', 'Francia', 'PAR'],
+    ['Roma', 'Italia', 'ROM'],
+    ['Panama City', 'Panamá', 'PTY'],
+    ['Medellín', 'Colombia', 'MDE'],
+  ])('resuelve %s en %s', (city, country, code) => {
+    expect(cityIata(city, country)).toBe(code)
+  })
+
+  it('no asigna códigos metropolitanos de otro país', () => {
+    expect(cityIata('Paris', 'Estados Unidos')).not.toBe('PAR')
+    expect(cityIata('Panama City', 'Estados Unidos')).not.toBe('PTY')
+    expect(cityIata('London', 'Canadá')).not.toBe('LON')
+    expect(cityIata('Rome', 'Estados Unidos')).not.toBe('ROM')
+  })
+
+  it('distingue London por país en el buscador', () => {
+    expect(searchCities('London')).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          country: 'Canadá',
+          code: 'YXU',
+        }),
+        expect.objectContaining({
+          country: 'Reino Unido',
+          code: 'LON',
+        }),
+      ])
+    )
+  })
+})

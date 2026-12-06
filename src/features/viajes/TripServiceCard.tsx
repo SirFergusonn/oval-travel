@@ -65,6 +65,8 @@ export function TripServiceCard({
           <FlightRoute
             origin={text(s.ciudad_origen, 'Origen')}
             destination={text(s.ciudad_destino, 'Destino')}
+            originCountry={text(s.pais_origen)}
+            destinationCountry={text(s.pais_destino)}
             originAirport={text(s.aeropuerto_origen)}
             destinationAirport={text(s.aeropuerto_destino)}
           />

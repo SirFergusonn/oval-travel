@@ -103,12 +103,12 @@ for (const [city, country] of additionalCities) {
   preferred.push({
     city,
     country,
-    code: cityIata(city),
+    code: cityIata(city, country),
   })
 }
 
 for (const city of preferred) {
-  city.code = cityIata(city.city)
+  city.code = cityIata(city.city, city.country)
 }
 
 const catalog = new Map<string, CityOption>()
@@ -147,7 +147,7 @@ const cities = [
   ),
 ].map(city => ({
   ...city,
-  code: cityIata(city.city),
+  code: cityIata(city.city, city.country),
   search: normalize(city.city),
 }))
 

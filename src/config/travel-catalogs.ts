@@ -172,7 +172,7 @@ for (const airport of internationalAirports) {
 
 export const IATA_AIRPORT_COUNT = internationalAirports.length
 
-export function cityIata(city: string): string {
+function legacyCityIata(city: string): string {
   const key = normalizeCity(city)
 
   const references: Record<string, string> = {
@@ -273,6 +273,78 @@ export function cityIata(city: string): string {
   return international?.size === 1
     ? [...international][0]
     : ''
+}
+
+
+const countryNames = new Intl.DisplayNames(['es'], {
+  type: 'region',
+})
+
+const airportCountries = new Map(
+  internationalAirports.map(a => [a.code, a.country])
+)
+
+const metroCountries: Record<string, string> = {
+  BUE: 'AR',
+  SAO: 'BR',
+  RIO: 'BR',
+  NYC: 'US',
+  CHI: 'US',
+  ORL: 'US',
+  YTO: 'CA',
+  YMQ: 'CA',
+  LON: 'GB',
+  PAR: 'FR',
+  ROM: 'IT',
+  MIL: 'IT',
+  REK: 'IS',
+  STO: 'SE',
+  MOW: 'RU',
+  TCI: 'ES',
+  TYO: 'JP',
+  BJS: 'CN',
+  SEL: 'KR',
+  OSA: 'JP',
+  SPK: 'JP',
+  JKT: 'ID',
+}
+
+function matchesCountry(
+  region: string,
+  country: string,
+): boolean {
+  const key = normalizeCity(country)
+
+  return normalizeCity(region) === key ||
+    normalizeCity(countryNames.of(region) || region) === key
+}
+
+export function cityIata(
+  city: string,
+  country?: string,
+): string {
+  if (!country?.trim()) return legacyCityIata(city)
+
+  const key = normalizeCity(city)
+  const reference = legacyCityIata(city)
+
+  const region = metroCountries[reference] ||
+    airportCountries.get(reference)
+
+  if (region && matchesCountry(region, country)) {
+    return reference
+  }
+
+  const codes = new Set(
+    internationalAirports
+      .filter(a =>
+        normalizeCity(a.city) === key &&
+        matchesCountry(a.country, country)
+      )
+      .map(a => a.code)
+  )
+
+  return codes.size === 1 ? [...codes][0] : ''
 }
 
 export const AEROLINEAS = [

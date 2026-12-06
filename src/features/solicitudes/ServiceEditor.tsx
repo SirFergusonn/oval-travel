@@ -296,6 +296,8 @@ export function ServiceEditor({
         <FlightRoute
           origin={s.ciudad_origen || 'Origen'}
           destination={s.ciudad_destino || 'Destino'}
+          originCountry={s.pais_origen}
+          destinationCountry={s.pais_destino}
           originAirport={s.aeropuerto_origen}
           destinationAirport={s.aeropuerto_destino}
         />
