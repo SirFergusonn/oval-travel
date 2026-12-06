@@ -8,6 +8,7 @@ import {
 import { Toaster } from 'sonner'
 import { queryClient } from './lib/query-client'
 import App from './App'
+import { ErrorBoundary } from './components/shared/ErrorBoundary'
 import './index.css'
 
 try {
@@ -27,9 +28,20 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />
       <Toaster position="top-right" richColors />
     </QueryClientProvider>
+    </ErrorBoundary>
   </StrictMode>,
 )
+
+// Registro de la PWA únicamente en producción.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    void navigator.serviceWorker.register('/sw.js').catch(() => {
+      // La aplicación web sigue funcionando sin service worker.
+    })
+  })
+}
