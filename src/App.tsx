@@ -1,121 +1,111 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { toast } from 'sonner'
+import { useAuth } from './features/auth/useAuth'
+import { authService } from './features/auth/auth.service'
+import { AuthPage } from './features/auth/AuthPage'
+import { ResetPasswordPage } from './features/auth/ResetPasswordPage'
+import { AppLayout } from './components/layout/AppLayout'
+import { LoadingScreen } from './components/shared/LoadingScreen'
+import { Dashboard } from './features/dashboard/Dashboard'
+import { Card } from './components/ui/Card'
+import { Button } from './components/ui/Button'
+import {
+  personalNavigation,
+  managementNavigation,
+  adminNavigation,
+  canManage,
+} from './config/navigation'
+
+function ModulePending({ title }: { title: string }) {
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="ot-kicker">Oval Travel</div>
+      <h1>{title}</h1>
+      <Card>
+        <h3>Módulo en construcción</h3>
+        <p className="ot-muted mt-2">
+          Esta funcionalidad se habilitará en el siguiente bloque de desarrollo.
+        </p>
+      </Card>
+    </div>
+  )
+}
 
 function App() {
-  const [count, setCount] = useState(0)
+  const auth = useAuth()
+  const location = useLocation()
+  const navigate = useNavigate()
+
+  if (auth.loading) return <LoadingScreen />
+
+  if (auth.recovering || location.pathname === '/restablecer') {
+    return (
+      <ResetPasswordPage
+        authorized={Boolean(auth.session && auth.recovering)}
+        onComplete={() => {
+          auth.finishRecovery()
+          navigate('/', { replace: true })
+        }}
+      />
+    )
+  }
+
+  if (auth.error || (auth.session && !auth.user)) {
+    return (
+      <main className="min-h-dvh grid place-items-center p-5">
+        <Card className="max-w-md w-full flex flex-col gap-4">
+          <div className="ot-kicker">Oval Travel</div>
+          <h1>Acceso no disponible</h1>
+          <p className="ot-muted">
+            No fue posible validar tu cuenta corporativa.
+            Comprueba tu conexión o contacta al administrador.
+          </p>
+          <Button onClick={() => window.location.reload()}>
+            Reintentar
+          </Button>
+          <Button onClick={() => {
+            void authService.logout().catch(() => {
+              toast.error('No fue posible cerrar la sesión.')
+            })
+          }}>
+            Cerrar sesión
+          </Button>
+        </Card>
+      </main>
+    )
+  }
+
+  if (!auth.session || !auth.user) return <AuthPage />
+
+  const user = auth.user
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <AppLayout key={user.usuario_id} user={user}>
+      <Routes>
+        <Route path="/" element={<Dashboard user={user} />} />
 
-      <div className="ticks"></div>
+        {personalNavigation.filter(item => item.path !== '/').map(item => (
+          <Route key={item.path} path={item.path}
+            element={<ModulePending title={item.label} />} />
+        ))}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        {managementNavigation.map(item => (
+          <Route key={item.path} path={item.path}
+            element={canManage(user.rol)
+              ? <ModulePending title={item.label} />
+              : <Navigate to="/" replace />} />
+        ))}
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        {adminNavigation.map(item => (
+          <Route key={item.path} path={item.path}
+            element={user.rol === 'administrador'
+              ? <ModulePending title={item.label} />
+              : <Navigate to="/" replace />} />
+        ))}
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </AppLayout>
   )
 }
 

@@ -1,57 +1,183 @@
 @import "tailwindcss";
 
-@theme {
-  --color-oval-50: #eef3fa;
-  --color-oval-100: #dce6f5;
-  --color-oval-500: #35629c;
-  --color-oval-700: #113468;
-  --color-oval-900: #0b2347;
-
-  --color-accent-50: #e7f5f2;
-  --color-accent-500: #199587;
-  --color-accent-600: #147d71;
-  --color-accent-700: #10675e;
-
-  --color-background: #f4f6f9;
-  --color-foreground: #172437;
-  --color-surface: #ffffff;
-  --color-muted: #64748b;
-  --color-border: #e2e8f0;
-
-  --font-sans: Inter, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-}
-
 :root {
-  font-family: var(--font-sans);
-  color: #172437;
-  background: #f4f6f9;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --navy: #113468;
+  --sky: #5696D5;
+  --sky2: #9BD1EE;
+  --turq: #21AECE;
+  --green: #8ADDAF;
+  --yellow: #FBB701;
+
+  --bg: #0A1730;
+  --canvas: #0B1A36;
+  --surface: #0F2142;
+  --raise: #14305C;
+  --sunk: #0C1C3A;
+  --line: #234675;
+  --line-soft: #1A3560;
+  --fg: #E9EFF8;
+  --muted: #93A8C8;
+  --accent: #7DB4EC;
+  --accent-fg: #06162E;
+  --accent-soft: rgba(86,150,213,.18);
+  --good: #8ADDAF;
+  --warn: #FBB701;
+  --bad: #F0706A;
+
+  --f-head: Georgia, "Times New Roman", serif;
+  --f-body: Aptos, Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --radius: 10px;
+  color-scheme: dark;
 }
+
+:root[data-theme="light"] {
+  --bg: #EEF2F8;
+  --canvas: #F4F7FB;
+  --surface: #FFFFFF;
+  --raise: #F1F5FB;
+  --sunk: #E8EEF7;
+  --line: #C9D6EA;
+  --line-soft: #DEE7F3;
+  --fg: #0F2447;
+  --muted: #53698D;
+  --accent: #1D5FA6;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(29,95,166,.10);
+  --good: #17754A;
+  --warn: #8F6200;
+  --bad: #C23B34;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100dvh;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.5 var(--f-body);
+  -webkit-font-smoothing: antialiased;
 }
 
-button:not(:disabled) {
-  cursor: pointer;
+h1, h2, h3 {
+  font-family: var(--f-head);
+  font-weight: 700;
+  line-height: 1.25;
 }
+
+h1 { font-size: 28px; }
+h2 { font-size: 20px; }
+h3 { font-size: 17px; }
 
 button, input, select, textarea {
   font: inherit;
+  color: inherit;
 }
 
+button:not(:disabled) { cursor: pointer; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
 :focus-visible {
-  outline: 2px solid #199587;
+  outline: 2px solid var(--yellow);
   outline-offset: 3px;
 }
 
-::selection {
-  background: #d4efea;
-  color: #113468;
+.ot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  font-weight: 500;
+  transition: background .16s var(--ease);
+}
+
+.ot-btn:hover:not(:disabled) {
+  background: var(--raise);
+  border-color: var(--accent);
+}
+
+.ot-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+
+.ot-btn.primary:hover:not(:disabled) {
+  background: var(--accent);
+  filter: brightness(1.08);
+}
+
+.ot-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  background: var(--sunk);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.ot-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.ot-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.ot-muted { color: var(--muted); }
+
+.ot-link {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.ot-link:hover { text-decoration: underline; }
+
+.ot-kicker {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.ot-error {
+  padding: 10px 12px;
+  border: 1px solid var(--bad);
+  border-radius: 8px;
+  color: var(--bad);
+}
+
+.ot-success {
+  padding: 10px 12px;
+  border: 1px solid var(--good);
+  border-radius: 8px;
+  color: var(--good);
+}
+
+@media (max-width: 767px) {
+  .ot-btn, .ot-input { min-height: 44px; }
+  h1 { font-size: 24px; }
+  .ot-card { padding: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
 }
