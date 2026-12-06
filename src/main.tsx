@@ -8,7 +8,7 @@ import {
 import { Toaster } from 'sonner'
 import { queryClient } from './lib/query-client'
 import App from './App'
-import { ErrorBoundary } from './components/shared/ErrorBoundary'
+import { ErrorBoundary, ErrorFallback } from './components/shared/ErrorBoundary'
 import './index.css'
 
 try {
@@ -23,6 +23,7 @@ const router = createBrowserRouter([
   {
     path: '*',
     element: <App />,
+    errorElement: <ErrorFallback />,
   },
 ])
 
@@ -30,9 +31,9 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-      <Toaster position="top-right" richColors />
-    </QueryClientProvider>
+        <RouterProvider router={router} />
+        <Toaster position="top-right" richColors />
+      </QueryClientProvider>
     </ErrorBoundary>
   </StrictMode>,
 )
