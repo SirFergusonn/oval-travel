@@ -7,6 +7,7 @@ import { ResetPasswordPage } from './features/auth/ResetPasswordPage'
 import { AppLayout } from './components/layout/AppLayout'
 import { LoadingScreen } from './components/shared/LoadingScreen'
 import { Dashboard } from './features/dashboard/Dashboard'
+import { NotificationsPage } from './features/notificaciones/NotificationsPage'
 import { Card } from './components/ui/Card'
 import { Button } from './components/ui/Button'
 import {
@@ -84,7 +85,15 @@ function App() {
       <Routes>
         <Route path="/" element={<Dashboard user={user} />} />
 
-        {personalNavigation.filter(item => item.path !== '/').map(item => (
+        <Route
+          path="/notificaciones"
+          element={<NotificationsPage user={user} />}
+        />
+
+        {personalNavigation.filter(item =>
+          item.path !== '/' &&
+          item.path !== '/notificaciones'
+        ).map(item => (
           <Route key={item.path} path={item.path}
             element={<ModulePending title={item.label} />} />
         ))}
