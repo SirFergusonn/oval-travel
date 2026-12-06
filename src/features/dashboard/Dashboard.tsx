@@ -126,6 +126,9 @@ export function Dashboard({
 }) {
   const management = canManage(user.rol)
 
+  const firstName = user.nombre.trim().split(/\s+/)[0]
+
+
   const personal = useQuery({
     queryKey: ['dashboard-personal', user.usuario_id],
     queryFn: () => travelService.resumen(),
@@ -198,9 +201,9 @@ export function Dashboard({
     <div className="space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="ot-kicker">Oval Travel</div>
+          <div className="ot-kicker">Oval Mobility</div>
           <h1 className="mt-2">
-            Bienvenido a Oval Travel
+            {firstName ? `¡Hola, ${firstName}!` : '¡Bienvenido!'}
           </h1>
           <p className="ot-muted mt-1">
             Tu próximo destino comienza aquí.

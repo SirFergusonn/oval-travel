@@ -1,6 +1,6 @@
 /* global self, caches */
 
-const CACHE = 'oval-travel-offline-v1'
+const CACHE = 'oval-travel-offline-v2'
 const OFFLINE = '/offline.html'
 
 self.addEventListener('install', (event) => {

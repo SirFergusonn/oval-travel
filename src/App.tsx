@@ -48,7 +48,7 @@ function App() {
     return (
       <main className="min-h-dvh grid place-items-center p-5">
         <Card className="max-w-md w-full flex flex-col gap-4">
-          <div className="ot-kicker">Oval Travel</div>
+          <div className="ot-kicker">Oval Mobility</div>
           <h1>Acceso no disponible</h1>
           <p className="ot-muted">
             No fue posible validar tu cuenta corporativa.

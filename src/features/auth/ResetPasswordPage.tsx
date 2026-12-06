@@ -40,7 +40,7 @@ export function ResetPasswordPage({
   return (
     <main className="min-h-dvh grid place-items-center p-5">
       <section className="ot-card w-full max-w-md">
-        <div className="ot-kicker mb-2">Oval Travel</div>
+        <div className="ot-kicker mb-2">Oval Mobility</div>
         <h1 className="mb-4">Nueva contraseña</h1>
 
         {!authorized ? (

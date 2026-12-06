@@ -1,5 +1,5 @@
 export const APP_CONFIG = {
-  name: 'Oval Travel',
+  name: 'Oval Mobility',
   description: 'Gestión de viajes corporativos',
   locale: 'es-CO',
   timezone: 'America/Bogota',

@@ -10,7 +10,7 @@ type Mode = 'login' | 'register' | 'recover'
 
 const CONTENT = {
   login: {
-    title: 'Bienvenido a Oval Travel',
+    title: 'Bienvenido a Oval Mobility',
     description: 'Ingresa con tu cuenta corporativa.',
     action: 'Iniciar sesión',
   },

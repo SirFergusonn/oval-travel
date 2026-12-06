@@ -183,7 +183,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 }
 
 
-/* Oval Travel — interaction and mobile foundations */
+/* Oval Mobility — interaction and mobile foundations */
 
 .ot-btn:active:not(:disabled) {
   transform: scale(.98);
@@ -252,7 +252,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   font-weight: 600;
 }
 
-/* Oval Travel — itinerary cards */
+/* Oval Mobility — itinerary cards */
 
 .ot-itinerary {
   display: flex;
@@ -464,7 +464,7 @@ input[type="time"] {
 }
 
 
-/* Oval Travel: pulido final */
+/* Oval Mobility: pulido final */
 
 .ot-service-editor {
   min-width: 0;

@@ -180,7 +180,7 @@ export function MaestrosPage({ usuarios = false }: {
         </h1>
         <p className="ot-muted text-sm mt-1">
           {usuarios
-            ? 'Administra los permisos y accesos a Oval Travel.'
+            ? 'Administra los permisos y accesos a Oval Mobility.'
             : 'Consulta el maestro y la documentación de viajeros.'}
         </p>
       </header>

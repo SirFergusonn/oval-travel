@@ -9,7 +9,7 @@ export function LoadingScreen() {
         size={28}
         style={{ color: 'var(--accent)' }}
       />
-      <span className="ot-muted">Cargando Oval Travel…</span>
+      <span className="ot-muted">Cargando Oval Mobility…</span>
     </div>
   )
 }

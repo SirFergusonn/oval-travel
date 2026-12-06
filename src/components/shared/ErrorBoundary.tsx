@@ -34,7 +34,7 @@ export function ErrorFallback() {
         className="ot-card max-w-md w-full flex flex-col gap-4"
         role="alert"
       >
-        <div className="ot-kicker">Oval Travel</div>
+        <div className="ot-kicker">Oval Mobility</div>
         <h1>No pudimos cargar esta pantalla</h1>
         <p className="ot-muted">
           Intenta recargar la aplicación.
