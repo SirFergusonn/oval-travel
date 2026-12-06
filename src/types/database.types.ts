@@ -850,6 +850,7 @@ export type Database = {
           motivo_cancelacion: string | null
           nombre_hotel: string | null
           numero_vuelo: string | null
+          numero_vuelo_sugerido: string | null
           observaciones: string | null
           orden: number
           pais_destino: string | null
@@ -888,6 +889,7 @@ export type Database = {
           motivo_cancelacion?: string | null
           nombre_hotel?: string | null
           numero_vuelo?: string | null
+          numero_vuelo_sugerido?: string | null
           observaciones?: string | null
           orden?: number
           pais_destino?: string | null
@@ -925,6 +927,7 @@ export type Database = {
           motivo_cancelacion?: string | null
           nombre_hotel?: string | null
           numero_vuelo?: string | null
+          numero_vuelo_sugerido?: string | null
           observaciones?: string | null
           orden?: number
           pais_destino?: string | null

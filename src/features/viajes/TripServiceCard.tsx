@@ -117,6 +117,10 @@ export function TripServiceCard({
               value={text(s.hora_fin)}
             />
             <Detail
+              label="Vuelo sugerido"
+              value={text(s.numero_vuelo_sugerido)}
+            />
+            <Detail
               label="Horario preferido"
               value={formatFlightPreference(text(s.franja_horaria_preferida))}
             />

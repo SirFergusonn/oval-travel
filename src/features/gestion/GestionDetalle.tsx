@@ -1,3 +1,4 @@
+import { formatFlightPreference } from '../../config/flight-time'
 import { createId } from '../../lib/utils'
 import { errorMessage as message } from '../viajes/trip-detail'
 import { ReservaOperaciones } from './ReservaOperaciones'
@@ -95,7 +96,7 @@ const campos: Record<Tipo, Campo[]> = {
     ['ciudad_origen', 'Ciudad de origen', 'text'],
     ['ciudad_destino', 'Ciudad de destino', 'text'],
     ['aerolinea', 'Aerolínea', 'text'],
-    ['numero_vuelo', 'Número de vuelo', 'text'],
+    ['numero_vuelo', 'Número de vuelo confirmado', 'text'],
     ['aeropuerto_origen', 'Aeropuerto de salida', 'text'],
     ['aeropuerto_destino', 'Aeropuerto de llegada', 'text'],
     ['fecha_inicio', 'Fecha de salida', 'date'],
@@ -665,6 +666,43 @@ export function GestionDetalle() {
                       </button>
                     )}
                   </div>
+
+                  {tipo === 'vuelo' && (
+                    Boolean(s.numero_vuelo_sugerido) ||
+                    Boolean(s.franja_horaria_preferida)
+                  ) && (
+                    <div
+                      className="rounded-lg border p-3 space-y-1 text-sm"
+                      style={{
+                        borderColor: 'var(--line)',
+                        background: 'var(--surface)',
+                      }}
+                    >
+                      <div className="font-semibold">
+                        Preferencias del consultor
+                      </div>
+
+                      {Boolean(s.franja_horaria_preferida) && (
+                        <div>
+                          <span className="ot-muted">
+                            Horario preferido:{' '}
+                          </span>
+                          {formatFlightPreference(
+                            txt(s.franja_horaria_preferida)
+                          )}
+                        </div>
+                      )}
+
+                      {Boolean(s.numero_vuelo_sugerido) && (
+                        <div>
+                          <span className="ot-muted">
+                            Vuelo sugerido:{' '}
+                          </span>
+                          {txt(s.numero_vuelo_sugerido)}
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                   <div className="grid sm:grid-cols-2 gap-2">
                     {campos[tipo].filter(([field]) =>

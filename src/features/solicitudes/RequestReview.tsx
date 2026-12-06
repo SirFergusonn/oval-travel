@@ -317,6 +317,12 @@ export function RequestReview({
                     )}
                   </div>
 
+                  {s.tipo === 'vuelo' && s.numero_vuelo_sugerido && (
+                    <div className="text-sm">
+                      Vuelo sugerido: {s.numero_vuelo_sugerido}
+                    </div>
+                  )}
+
                   {s.tipo === 'vuelo' && s.aerolinea && (
                     <div className="text-sm">
                       Aerolínea preferida: {s.aerolinea}

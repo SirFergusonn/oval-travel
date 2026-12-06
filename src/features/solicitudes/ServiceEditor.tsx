@@ -1,3 +1,4 @@
+import { SuggestedFlight } from '../../components/shared/SuggestedFlight'
 import { formatFlightPreference } from '../../config/flight-time'
 import { FlightTimeSelector } from '../../components/shared/FlightTimeSelector'
 import { AirlineAutocomplete } from '../../components/shared/AirlineAutocomplete'
@@ -312,6 +313,9 @@ export function ServiceEditor({
         {s.tipo === 'vuelo' && s.aerolinea && (
           <span>{s.aerolinea}</span>
         )}
+        {s.tipo === 'vuelo' && s.numero_vuelo_sugerido && (
+          <span>Vuelo sugerido: {s.numero_vuelo_sugerido}</span>
+        )}
         {s.tipo === 'vuelo' && s.franja_horaria_preferida && (
           <span>{formatFlightPreference(s.franja_horaria_preferida)}</span>
         )}
@@ -429,6 +433,14 @@ export function ServiceEditor({
             value={s.franja_horaria_preferida}
             onChange={value =>
               update('franja_horaria_preferida', value)
+            }
+          />
+
+          <SuggestedFlight
+            key={s.id + '-suggested'}
+            value={s.numero_vuelo_sugerido}
+            onChange={value =>
+              update('numero_vuelo_sugerido', value)
             }
           />
         </>

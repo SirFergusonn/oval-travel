@@ -37,6 +37,7 @@ export interface Servicio {
   franja_horaria_preferida: string
   aerolinea: string
   numero_vuelo: string
+  numero_vuelo_sugerido: string
   nombre_hotel: string
   direccion_hotel: string
   tipo_habitacion: string
@@ -87,6 +88,7 @@ export function nuevoServicio(
     franja_horaria_preferida: '',
     aerolinea: '',
     numero_vuelo: '',
+    numero_vuelo_sugerido: '',
     nombre_hotel: '',
     direccion_hotel: '',
     tipo_habitacion: '',
