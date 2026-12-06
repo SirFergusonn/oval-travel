@@ -1,10 +1,4 @@
-import { MaestrosPage } from './features/administracion/MaestrosPage'
-import { ImportacionesPage } from './features/administracion/ImportacionesPage'
-import { CalendarioPage } from './features/calendario/CalendarioPage'
-import { CostosPage } from './features/costos/CostosPage'
-import { GestionDetalle } from './features/gestion/GestionDetalle'
-import { GestionPage } from './features/gestion/GestionPage'
-import { ProfilePage } from './features/perfil/ProfilePage'
+import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { useAuth } from './features/auth/useAuth'
@@ -13,12 +7,6 @@ import { AuthPage } from './features/auth/AuthPage'
 import { ResetPasswordPage } from './features/auth/ResetPasswordPage'
 import { AppLayout } from './components/layout/AppLayout'
 import { LoadingScreen } from './components/shared/LoadingScreen'
-import { Dashboard } from './features/dashboard/Dashboard'
-import { NotificationsPage } from './features/notificaciones/NotificationsPage'
-import { NewRequestPage } from './features/solicitudes/NewRequestPage'
-import { EditRequestPage } from './features/solicitudes/EditRequestPage'
-import { MyTripsPage } from './features/viajes/MyTripsPage'
-import { TripDetailPage } from './features/viajes/TripDetailPage'
 import { Card } from './components/ui/Card'
 import { Button } from './components/ui/Button'
 import {
@@ -27,6 +15,20 @@ import {
   adminNavigation,
   canManage,
 } from './config/navigation'
+
+const MaestrosPage = lazy(() => import('./features/administracion/MaestrosPage').then(m => ({ default: m.MaestrosPage })))
+const ImportacionesPage = lazy(() => import('./features/administracion/ImportacionesPage').then(m => ({ default: m.ImportacionesPage })))
+const CalendarioPage = lazy(() => import('./features/calendario/CalendarioPage').then(m => ({ default: m.CalendarioPage })))
+const CostosPage = lazy(() => import('./features/costos/CostosPage').then(m => ({ default: m.CostosPage })))
+const GestionDetalle = lazy(() => import('./features/gestion/GestionDetalle').then(m => ({ default: m.GestionDetalle })))
+const GestionPage = lazy(() => import('./features/gestion/GestionPage').then(m => ({ default: m.GestionPage })))
+const ProfilePage = lazy(() => import('./features/perfil/ProfilePage').then(m => ({ default: m.ProfilePage })))
+const Dashboard = lazy(() => import('./features/dashboard/Dashboard').then(m => ({ default: m.Dashboard })))
+const NotificationsPage = lazy(() => import('./features/notificaciones/NotificationsPage').then(m => ({ default: m.NotificationsPage })))
+const NewRequestPage = lazy(() => import('./features/solicitudes/NewRequestPage').then(m => ({ default: m.NewRequestPage })))
+const EditRequestPage = lazy(() => import('./features/solicitudes/EditRequestPage').then(m => ({ default: m.EditRequestPage })))
+const MyTripsPage = lazy(() => import('./features/viajes/MyTripsPage').then(m => ({ default: m.MyTripsPage })))
+const TripDetailPage = lazy(() => import('./features/viajes/TripDetailPage').then(m => ({ default: m.TripDetailPage })))
 
 function ModulePending({ title }: { title: string }) {
   return (
@@ -93,6 +95,7 @@ function App() {
 
   return (
     <AppLayout key={user.usuario_id} user={user}>
+      <Suspense fallback={<LoadingScreen />}>
       <Routes>
         <Route path="/" element={<Dashboard user={user} />} />
 
@@ -206,6 +209,7 @@ function App() {
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
     </AppLayout>
   )
 }

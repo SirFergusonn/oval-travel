@@ -168,18 +168,20 @@ function key(a: Asignacion) {
 }
 
 function Field({
-  label, value, onChange, type = 'text',
+  label, value, onChange, type = 'text', placeholder,
 }: {
   label: string
   value: string
   onChange: (value: string) => void
   type?: string
+  placeholder?: string
 }) {
   return (
     <label className="block space-y-1">
       <span className="ot-muted text-sm">{label}</span>
       <input
         type={type}
+        placeholder={placeholder}
         className={inputClass}
         style={{ borderColor: 'var(--line)' }}
         value={value}
@@ -377,7 +379,11 @@ export function GestionDetalle() {
         !cost.trim() || !Number.isFinite(Number(cost)) ||
         Number(cost) < 0)
     ) {
-      toast.error('Completa proveedor, localizador y costo.')
+      toast.error(
+        reservationType === 'vuelo'
+          ? 'Completa la aerolínea, el código de reserva y el costo.'
+          : 'Completa el nombre del hotel, el número de reserva y el costo.'
+      )
       return
     }
 
@@ -927,16 +933,36 @@ export function GestionDetalle() {
 
             <div className="grid sm:grid-cols-2 gap-4">
               <Field
-                label={reservationType === 'traslado'
-                  ? 'Conductor o proveedor'
-                  : 'Proveedor'}
+                label={
+                  reservationType === 'vuelo'
+                    ? 'Aerolínea'
+                    : reservationType === 'hotel'
+                      ? 'Nombre del hotel'
+                      : 'Conductor o empresa de transporte'
+                }
+                placeholder={
+                  reservationType === 'vuelo'
+                    ? 'Ej. Avianca'
+                    : reservationType === 'hotel'
+                      ? 'Ej. Hilton'
+                      : 'Nombre del conductor o empresa'
+                }
                 value={provider}
                 onChange={setProvider}
               />
 
               {reservationType !== 'traslado' && (
                 <Field
-                  label="Localizador"
+                  label={
+                    reservationType === 'vuelo'
+                      ? 'Código de reserva'
+                      : 'Número de reserva'
+                  }
+                  placeholder={
+                    reservationType === 'vuelo'
+                      ? 'Ej. ABC123'
+                      : 'Ej. 123456789'
+                  }
                   value={locator}
                   onChange={setLocator}
                 />
