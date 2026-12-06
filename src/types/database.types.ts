@@ -1788,25 +1788,6 @@ export type Database = {
           tamano_bytes: number
         }[]
       }
-      listar_alertas_documentales: {
-        Args: {
-          p_busqueda?: string
-          p_estado?: string
-          p_limite?: number
-          p_offset?: number
-        }
-        Returns: {
-          dias_restantes: number
-          documento_id: string
-          empleado_id: string
-          estado: string
-          fecha_vencimiento: string
-          nombre: string
-          pais: string
-          tipo: string
-          total_resultados: number
-        }[]
-      }
       listar_colaboradores_admin: {
         Args: {
           p_busqueda?: string
@@ -2022,7 +2003,6 @@ export type Database = {
         }
         Returns: Json
       }
-      resumen_colaboradores: { Args: Record<PropertyKey, never>; Returns: Json }
       resumen_costos_proyectos: {
         Args: {
           p_criterio?: string
