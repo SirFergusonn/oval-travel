@@ -1,3 +1,4 @@
+import { errorMessage as message } from '../viajes/trip-detail'
 import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
@@ -62,13 +63,6 @@ function parseCSV(text: string): Record<string, string>[] {
   })
 }
 
-function message(error: unknown) {
-  if (error && typeof error === 'object' && 'message' in error) {
-    return String(error.message)
-  }
-  return 'No fue posible completar la operación.'
-}
-
 export function ImportacionesPage() {
   const client = useQueryClient()
   const [tipo, setTipo] = useState<Tipo>('colaboradores')
@@ -125,7 +119,14 @@ export function ImportacionesPage() {
       )
       if (error) throw error
       setPreview(data)
-      toast.success('Validación completada. Revisa el resultado.')
+      if (
+        data && typeof data === 'object' &&
+        !Array.isArray(data) && data.valida === true
+      ) {
+        toast.success('Archivo validado correctamente.')
+      } else {
+        toast.error('El archivo contiene datos que debes corregir.')
+      }
     } catch (error) {
       toast.error(message(error))
     } finally {
@@ -138,7 +139,8 @@ export function ImportacionesPage() {
       ? preview : null
 
   const fingerprint =
-    typeof result?.huella_validacion === 'string'
+    result?.valida === true &&
+    typeof result.huella_validacion === 'string'
       ? result.huella_validacion : ''
 
   async function apply() {
@@ -156,7 +158,7 @@ export function ImportacionesPage() {
         ? 'aplicar_importacion_colaboradores'
         : 'aplicar_importacion_proyectos'
 
-      const { error } = await supabase.rpc(rpc, {
+      const { data, error } = await supabase.rpc(rpc, {
         p_registros: records,
         p_nombre_archivo: filename,
         p_clave_importacion: key,
@@ -165,7 +167,14 @@ export function ImportacionesPage() {
       })
 
       if (error) throw error
-      toast.success('Operación de importación procesada.')
+      if (
+        !data || typeof data !== 'object' ||
+        Array.isArray(data) || data.estado !== 'aplicada'
+      ) {
+        throw new Error('No se pudo confirmar la actualización.')
+      }
+
+      toast.success('Maestro actualizado correctamente.')
       reset()
       await client.invalidateQueries({ queryKey: ['gestion'] })
     } catch (error) {
@@ -260,35 +269,109 @@ export function ImportacionesPage() {
             style={{ borderColor: 'var(--line)' }}>
             <h3 className="font-semibold">Resultado de validación</h3>
 
-            <div className="grid sm:grid-cols-3 gap-3">
-              {Object.entries(result)
-                .filter(([k, v]) =>
-                  k !== 'huella_validacion' &&
-                  (typeof v === 'number' || typeof v === 'boolean')
-                )
-                .map(([k, v]) => (
-                  <div key={k} className="rounded-lg border p-3"
+            <p className="text-sm font-medium">
+              {result.valida === true
+                ? 'El archivo está listo para actualizarse.'
+                : 'Corrige los errores antes de continuar.'}
+            </p>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {[
+                ['total_registros', 'Total de registros'],
+                ['nuevos', 'Nuevos'],
+                ['actualizados', 'Actualizados'],
+                ['reactivados', 'Reactivados'],
+                ['sin_cambios', 'Sin cambios'],
+                ['por_desactivar', 'Ausentes del archivo'],
+              ].map(([key, label]) => (
+                typeof result[key] === 'number' && (
+                  <div key={key} className="rounded-lg border p-3"
                     style={{ borderColor: 'var(--line)' }}>
-                    <p className="ot-muted text-xs capitalize">
-                      {k.replaceAll('_', ' ')}
+                    <p className="ot-muted text-xs">{label}</p>
+                    <p className="text-xl font-semibold mt-1">
+                      {String(result[key])}
                     </p>
-                    <p className="font-semibold mt-1">{String(v)}</p>
                   </div>
-                ))}
+                )
+              ))}
             </div>
 
-            <details>
-              <summary className="cursor-pointer text-sm">
-                Ver resultado completo de validación
-              </summary>
-              <pre className="text-xs whitespace-pre-wrap overflow-auto max-h-80 mt-3">
-                {JSON.stringify(result, null, 2)}
-              </pre>
-            </details>
+            {Array.isArray(result.errores) &&
+              result.errores.length > 0 && (
+                <div className="rounded-lg border p-4 space-y-2"
+                  style={{ borderColor: 'var(--line)' }}>
+                  <h4 className="font-medium">
+                    Registros que debes corregir
+                  </h4>
+                  {result.errores.map((item, i) => {
+                    if (!item || typeof item !== 'object' ||
+                      Array.isArray(item)) return null
+
+                    return (
+                      <p key={i} className="text-sm ot-error">
+                        Registro {String(item.fila ?? i + 1)}
+                        {' · '}
+                        {String(item.correo ?? item.codigo ?? '')}
+                        {' · '}
+                        {String(item.error ?? 'Revisa los datos')}
+                      </p>
+                    )
+                  })}
+                </div>
+              )}
+
+            {[
+              { title: 'Ver cambios por registro', rows: result.detalle },
+              { title: 'Ver registros ausentes', rows: result.ausentes },
+            ].map(({ title, rows }) => (
+              Array.isArray(rows) && rows.length > 0 && (
+                <details key={title}>
+                  <summary className="cursor-pointer text-sm font-medium">
+                    {title} ({rows.length})
+                  </summary>
+
+                  <div className="mt-3 max-h-80 overflow-auto">
+                    {rows.map((item, i) => {
+                      if (!item || typeof item !== 'object' ||
+                        Array.isArray(item)) return null
+
+                      const actions: Record<string, string> = {
+                        nuevo: 'Nuevo',
+                        actualizado: 'Actualizado',
+                        reactivado: 'Reactivado',
+                        sin_cambios: 'Sin cambios',
+                      }
+
+                      return (
+                        <div key={i}
+                          className="flex justify-between gap-3 py-2 border-b text-sm"
+                          style={{ borderColor: 'var(--line)' }}>
+                          <div>
+                            <p className="font-medium">
+                              {String(item.nombre ?? item.correo ??
+                                item.codigo ?? 'Registro')}
+                            </p>
+                            <p className="ot-muted text-xs">
+                              {String(item.correo ?? item.codigo ?? '')}
+                            </p>
+                          </div>
+                          <span className="ot-muted">
+                            {item.protegido === true
+                              ? 'Cuenta protegida'
+                              : actions[String(item.accion)] ?? 'Ausente'}
+                          </span>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </details>
+              )
+            ))}
 
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox"
                 checked={deactivate}
+                disabled={busy || !fingerprint}
                 onChange={e => setDeactivate(e.target.checked)} />
               Desactivar registros que no aparezcan en el archivo
             </label>

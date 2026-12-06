@@ -1,3 +1,4 @@
+import { errorMessage as errorText } from '../viajes/trip-detail'
 import { useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { FileText, Upload, ExternalLink, Trash2 } from 'lucide-react'
@@ -5,13 +6,6 @@ import { toast } from 'sonner'
 import { supabase } from '../../lib/supabase'
 
 type Movimiento = 'devolucion' | 'penalidad'
-
-function errorText(error: unknown) {
-  if (error && typeof error === 'object' && 'message' in error) {
-    return String(error.message)
-  }
-  return 'No fue posible completar la operación.'
-}
 
 export function ReservaOperaciones({
   reservaId,

@@ -1,3 +1,4 @@
+import { errorMessage as errorText } from '../viajes/trip-detail'
 import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
@@ -12,13 +13,6 @@ type Rol = Database['public']['Enums']['rol_usuario']
 const field = 'w-full rounded-lg border p-3 bg-transparent text-sm'
 const primary = 'rounded-lg px-4 py-2 text-sm font-medium text-white'
 const PAGE = 30
-
-function errorText(error: unknown) {
-  if (error && typeof error === 'object' && 'message' in error) {
-    return String(error.message)
-  }
-  return 'No fue posible completar la operación.'
-}
 
 const roleLabels: Record<Rol, string> = {
   consultor: 'Consultor',

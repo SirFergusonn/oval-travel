@@ -1,3 +1,4 @@
+import { errorMessage } from '../viajes/trip-detail'
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
@@ -29,16 +30,6 @@ function dateLabel(value: string | null) {
     year: 'numeric',
     timeZone: 'America/Bogota',
   }).format(new Date(value.slice(0, 10) + 'T12:00:00-05:00'))
-}
-
-function errorMessage(error: unknown) {
-  if (
-    typeof error === 'object' &&
-    error !== null &&
-    'message' in error
-  ) return String(error.message)
-
-  return 'No fue posible completar la operación.'
 }
 
 export function GestionPage() {

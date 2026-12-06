@@ -1,3 +1,4 @@
+import { errorMessage as message } from '../viajes/trip-detail'
 import { ReservaOperaciones } from './ReservaOperaciones'
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
@@ -143,15 +144,6 @@ function title(s: Servicio) {
     txt(s.ciudad_origen),
     txt(s.ciudad_destino),
   ].filter(Boolean).join(' → ') || 'Vuelo'
-}
-
-function message(error: unknown) {
-  if (
-    error && typeof error === 'object' &&
-    'message' in error
-  ) return String(error.message)
-
-  return 'No fue posible completar la operación.'
 }
 
 function today() {
