@@ -8,6 +8,10 @@ import { AppLayout } from './components/layout/AppLayout'
 import { LoadingScreen } from './components/shared/LoadingScreen'
 import { Dashboard } from './features/dashboard/Dashboard'
 import { NotificationsPage } from './features/notificaciones/NotificationsPage'
+import { NewRequestPage } from './features/solicitudes/NewRequestPage'
+import { EditRequestPage } from './features/solicitudes/EditRequestPage'
+import { MyTripsPage } from './features/viajes/MyTripsPage'
+import { TripDetailPage } from './features/viajes/TripDetailPage'
 import { Card } from './components/ui/Card'
 import { Button } from './components/ui/Button'
 import {
@@ -90,9 +94,31 @@ function App() {
           element={<NotificationsPage user={user} />}
         />
 
+        <Route
+          path="/solicitudes/nueva"
+          element={<NewRequestPage user={user} />}
+        />
+
+        <Route
+          path="/solicitudes/:id/editar"
+          element={<EditRequestPage user={user} />}
+        />
+
+        <Route
+          path="/viajes"
+          element={<MyTripsPage user={user} />}
+        />
+
+        <Route
+          path="/viajes/:id"
+          element={<TripDetailPage user={user} />}
+        />
+
         {personalNavigation.filter(item =>
           item.path !== '/' &&
-          item.path !== '/notificaciones'
+          item.path !== '/notificaciones' &&
+          item.path !== '/solicitudes/nueva' &&
+          item.path !== '/viajes'
         ).map(item => (
           <Route key={item.path} path={item.path}
             element={<ModulePending title={item.label} />} />
