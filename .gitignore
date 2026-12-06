@@ -1,0 +1,34 @@
+# Dependencias
+node_modules/
+
+# Compilación
+dist/
+dist-ssr/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Archivos locales
+.DS_Store
+*.local
+*.log
+
+# Datos corporativos
+data/
+private/
+*.xlsx
+*.csv
+
+# Supabase
+supabase/.temp/
+supabase/.branches/
+
+# Pruebas
+coverage/
+playwright-report/
+test-results/
+
+# Vercel
+.vercel/
