@@ -1,3 +1,4 @@
+import { AirlineAutocomplete } from '../../components/shared/AirlineAutocomplete'
 import { BaggageSelector } from '../../components/shared/BaggageSelector'
 import { CityAutocomplete } from '../../components/shared/CityAutocomplete'
 import { useState } from 'react'
@@ -414,7 +415,11 @@ export function ServiceEditor({
               lockedRoute ? 'Fecha de regreso' : 'Fecha de salida',
               'date',
             )}
-            {textField('aerolinea', 'Aerolínea preferida')}
+            <AirlineAutocomplete
+              label="Aerolínea preferida"
+              value={s.aerolinea}
+              onChange={value => update('aerolinea', value)}
+            />
           </div>
 
           <label className="block space-y-1">

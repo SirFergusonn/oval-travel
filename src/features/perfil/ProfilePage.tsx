@@ -1,3 +1,4 @@
+import { AirlineAutocomplete } from '../../components/shared/AirlineAutocomplete'
 import { BaggageSelector } from '../../components/shared/BaggageSelector'
 import { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
@@ -108,10 +109,10 @@ function ProfileForm({
               </select>
             </label>
 
-            <Field
+            <AirlineAutocomplete
               label="Aerolínea preferida"
               value={form.p_aerolinea}
-              onChange={e => update('p_aerolinea', e.target.value)}
+              onChange={value => update('p_aerolinea', value)}
             />
 
             <Field
