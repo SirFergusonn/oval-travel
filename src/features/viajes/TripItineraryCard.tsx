@@ -1,3 +1,4 @@
+import { summaryCityIata } from '../../config/travel-catalogs'
 import { FlightRoute } from '../../components/shared/FlightRoute'
 import { Link } from 'react-router-dom'
 import {
@@ -33,6 +34,8 @@ export function TripItineraryCard({ trip }: { trip: Viaje }) {
           <FlightRoute
             origin={trip.ciudad_origen || 'Origen'}
             destination={trip.ciudad_destino || 'Destino'}
+            originAirport={summaryCityIata(trip.ciudad_origen || '')}
+            destinationAirport={summaryCityIata(trip.ciudad_destino || '')}
           />
           <div className="ot-muted text-xs">
             Códigos de referencia

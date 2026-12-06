@@ -347,6 +347,30 @@ export function cityIata(
   return codes.size === 1 ? [...codes][0] : ''
 }
 
+// Referencia IATA para resumenes sin pais disponible.
+export function summaryCityIata(city: string): string {
+  const key = normalizeCity(city)
+  const reference = cityIata(city)
+
+  if (!reference) return ''
+
+  const countries = new Set(
+    internationalAirports
+      .filter(a => normalizeCity(a.city) === key)
+      .map(a => a.country)
+  )
+
+  const referenceCountry =
+    metroCountries[reference] ||
+    airportCountries.get(reference)
+
+  if (referenceCountry) {
+    countries.add(referenceCountry)
+  }
+
+  return countries.size === 1 ? reference : ''
+}
+
 export const AEROLINEAS = [
   'Avianca', 'LATAM', 'JetSMART', 'Wingo',
   'SATENA', 'Clic', 'Copa Airlines',
